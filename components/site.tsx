@@ -1,7 +1,10 @@
+'use client';
+
 import React from 'react';
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
-import { formatDate, type Post } from '@/lib/posts';
+import { ArrowUpRight, Globe, Moon, Sun } from 'lucide-react';
+import { formatDate, type Post } from '@/lib/postMeta';
+import { useSite } from './providers';
 
 export const EXPLORER_URL = 'https://demo-explorer.zevrigo.online';
 export const FAUCET_URL = 'https://demo-explorer.zevrigo.online/faucet/';
@@ -23,6 +26,7 @@ function ExternalLink({ href, children }: { href: string; children: React.ReactN
 }
 
 export function SiteHeader() {
+  const { lang, toggleLang, theme, toggleTheme, t } = useSite();
   return (
     <header className={`border-b ${BORDER} bg-[#FAF9F6] dark:bg-[#09090B]`}>
       <div className="mx-auto max-w-6xl flex flex-wrap items-center justify-between gap-x-8 gap-y-3 px-5 md:px-8 py-4">
@@ -32,16 +36,35 @@ export function SiteHeader() {
           </span>
           <span className="font-mono text-xs text-[#0F766E] dark:text-[#2DD4BF]">Blog</span>
         </Link>
-        <nav aria-label="Navigasi" className={`flex flex-wrap items-center gap-x-6 gap-y-2 text-sm ${MUTED}`}>
+        <nav aria-label={t.header.navLabel} className={`flex flex-wrap items-center gap-x-6 gap-y-2 text-sm ${MUTED}`}>
           <Link href="/" className="hover:text-[#0F766E] dark:hover:text-[#2DD4BF] transition-colors">
-            Artikel
+            {t.header.navArtikel}
           </Link>
           <Link href="/unduh/" className="hover:text-[#0F766E] dark:hover:text-[#2DD4BF] transition-colors">
-            Unduh
+            {t.header.navUnduh}
           </Link>
-          <ExternalLink href={EXPLORER_URL}>Explorer</ExternalLink>
-          <ExternalLink href={FAUCET_URL}>Faucet</ExternalLink>
-          <ExternalLink href={REPO_URL}>GitHub</ExternalLink>
+          <ExternalLink href={EXPLORER_URL}>{t.header.navExplorer}</ExternalLink>
+          <ExternalLink href={FAUCET_URL}>{t.header.navFaucet}</ExternalLink>
+          <ExternalLink href={REPO_URL}>{t.header.navGithub}</ExternalLink>
+          <button
+            type="button"
+            onClick={toggleLang}
+            aria-label={`${t.header.toggleLang} (${lang === 'id' ? 'Indonesia' : 'English'})`}
+            title={t.header.toggleLang}
+            className="inline-flex items-center gap-1 hover:text-[#0F766E] dark:hover:text-[#2DD4BF] transition-colors cursor-pointer font-mono text-xs uppercase"
+          >
+            <Globe className="h-3.5 w-3.5" aria-hidden="true" />
+            {lang}
+          </button>
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={`${t.header.toggleTheme} (${theme === 'dark' ? 'gelap' : 'terang'})`}
+            title={t.header.toggleTheme}
+            className="inline-flex items-center hover:text-[#0F766E] dark:hover:text-[#2DD4BF] transition-colors cursor-pointer"
+          >
+            {theme === 'dark' ? <Sun className="h-4 w-4" aria-hidden="true" /> : <Moon className="h-4 w-4" aria-hidden="true" />}
+          </button>
         </nav>
       </div>
     </header>
@@ -50,36 +73,34 @@ export function SiteHeader() {
 
 /** Pita peringatan jaringan demo, di setiap halaman. */
 export function DemoNotice() {
+  const { t } = useSite();
   return (
     <div role="note" className="border-b border-amber-500/40 bg-amber-500/10 px-5 md:px-8 py-2.5">
       <p className="mx-auto max-w-6xl text-xs leading-relaxed text-amber-900 dark:text-amber-200">
-        <strong className="font-semibold">Jaringan demo regtest.</strong> Koin ZVRG di jaringan demo tidak bernilai, tidak
-        dijual, dan tidak ditukar ke mainnet. Chain demo bisa direset. Mainnet belum ada.
+        <strong className="font-semibold">{t.demoNotice.label}</strong> {t.demoNotice.body}
       </p>
     </div>
   );
 }
 
 export function SiteFooter() {
+  const { t } = useSite();
   return (
     <footer className={`mt-20 border-t ${BORDER}`}>
       <div className={`mx-auto max-w-6xl grid gap-6 md:grid-cols-2 px-5 md:px-8 py-10 text-xs leading-relaxed ${MUTED}`}>
         <div className="space-y-2">
-          <div className="font-serif text-base font-semibold text-[#18181B] dark:text-[#F4F4F5]">Zevrigo (ZVRG)</div>
-          <p>
-            Blockchain Proof-of-Work dengan model UTXO, ditulis dalam Rust. Kode sumber terbuka di GitHub dengan lisensi MIT
-            atau Apache-2.0.
-          </p>
+          <div className="font-serif text-base font-semibold text-[#18181B] dark:text-[#F4F4F5]">{t.footer.brand}</div>
+          <p>{t.footer.about}</p>
         </div>
         <div className="space-y-2 md:text-right">
-          <p>Tanpa kuki, tanpa analitik, tanpa font atau skrip dari pihak lain.</p>
+          <p>{t.footer.noTrack}</p>
           <p className="space-x-4">
             <Link href="/unduh/" className="hover:text-[#0F766E] dark:hover:text-[#2DD4BF] transition-colors">
-              Unduh wallet
+              {t.footer.downloadWallet}
             </Link>
-            <ExternalLink href={EXPLORER_URL}>Explorer</ExternalLink>
-            <ExternalLink href={FAUCET_URL}>Faucet demo</ExternalLink>
-            <ExternalLink href={REPO_URL}>Kode sumber</ExternalLink>
+            <ExternalLink href={EXPLORER_URL}>{t.footer.explorer}</ExternalLink>
+            <ExternalLink href={FAUCET_URL}>{t.footer.faucetDemo}</ExternalLink>
+            <ExternalLink href={REPO_URL}>{t.footer.sourceCode}</ExternalLink>
           </p>
         </div>
       </div>
@@ -89,13 +110,14 @@ export function SiteFooter() {
 
 /** Baris kecil: kategori · tanggal · menit baca. */
 export function Kicker({ post }: { post: Post }) {
+  const { t } = useSite();
   return (
     <div className={`flex flex-wrap items-center gap-2 text-xs ${MUTED}`}>
       <span className="font-semibold text-[#0F766E] dark:text-[#2DD4BF]">{post.category}</span>
       <span aria-hidden="true">·</span>
       <time dateTime={post.date}>{formatDate(post.date)}</time>
       <span aria-hidden="true">·</span>
-      <span>{post.readingMinutes} menit baca</span>
+      <span>{t.kicker.readingTime(post.readingMinutes)}</span>
     </div>
   );
 }
@@ -121,6 +143,7 @@ export function Cover({ post, className = '' }: { post: Post; className?: string
 }
 
 export function FeaturedPost({ post }: { post: Post }) {
+  const { t } = useSite();
   return (
     <article className={`border ${BORDER} bg-[#FAF9F6] dark:bg-[#121215] overflow-hidden`}>
       <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
@@ -143,7 +166,7 @@ export function FeaturedPost({ post }: { post: Post }) {
               href={`/artikel/${post.slug}/`}
               className="inline-flex items-center gap-1.5 font-semibold text-[#0F766E] dark:text-[#2DD4BF] hover:underline underline-offset-4"
             >
-              Baca artikel
+              {t.post.readArticle}
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </div>
@@ -157,6 +180,7 @@ export function FeaturedPost({ post }: { post: Post }) {
 }
 
 export function PostCard({ post }: { post: Post }) {
+  const { t } = useSite();
   return (
     <article className={`flex flex-col justify-between border ${BORDER} bg-[#FAF9F6] dark:bg-[#121215] overflow-hidden`}>
       <div>
@@ -182,10 +206,37 @@ export function PostCard({ post }: { post: Post }) {
           href={`/artikel/${post.slug}/`}
           className="inline-flex items-center gap-1 font-semibold text-[#0F766E] dark:text-[#2DD4BF] hover:underline underline-offset-4 whitespace-nowrap"
         >
-          Baca
+          {t.post.read}
           <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
         </Link>
       </div>
     </article>
+  );
+}
+
+/** Judul dan ringkasan beranda (bagian hero), diterjemahkan secara reaktif. */
+export function HomeHero() {
+  const { t } = useSite();
+  return (
+    <section className="max-w-3xl space-y-4">
+      <h1 className="font-serif text-3xl md:text-5xl font-semibold leading-tight tracking-tight">
+        {t.home.title}
+      </h1>
+      <p className="text-base md:text-lg leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
+        {t.home.subtitle}
+      </p>
+    </section>
+  );
+}
+
+/** Daftar artikel selain yang unggulan (beranda). */
+export function PostList({ posts }: { posts: Post[] }) {
+  const { t } = useSite();
+  return (
+    <section aria-label={t.home.otherArticles} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {posts.map((post) => (
+        <PostCard key={post.slug} post={post} />
+      ))}
+    </section>
   );
 }

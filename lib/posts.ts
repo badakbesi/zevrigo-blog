@@ -5,45 +5,20 @@
  * Front matter di antara dua baris `---`, satu `kunci: nilai` per baris:
  * `judul`, `ringkasan`, `tanggal` (YYYY-MM-DD), `kategori`, `penulis`, opsional `sampul` (`/sampul/<nama>.jpg`) dan
  * `unggulan` (`ya`). Front matter yang tidak lengkap atau tidak sah menghentikan build.
+ *
+ * Tipe `Post`/`Category` dan `formatDate` (tanpa node:fs) ada di lib/postMeta.ts (Q218), diimpor ulang di sini agar
+ * kode lama yang mengimpor dari '@/lib/posts' tetap berjalan tanpa berubah.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { type Block, parseMarkdown, plainText } from './markdown';
+import { CATEGORIES, DATE, formatDate, type Category, type Post } from './postMeta';
 
-export const CATEGORIES = ['Pengumuman', 'Panduan', 'Protokol', 'Tokenomik'] as const;
-export type Category = (typeof CATEGORIES)[number];
-
-export type Post = {
-  slug: string;
-  title: string;
-  summary: string;
-  date: string;
-  category: Category;
-  author: string;
-  cover: string | null;
-  featured: boolean;
-  blocks: Block[];
-  readingMinutes: number;
-};
+export { CATEGORIES, formatDate, type Category, type Post };
 
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
-const DATE = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
 const COVER = /^\/sampul\/[a-z0-9]+(-[a-z0-9]+)*\.jpg$/;
 const KEYS = ['judul', 'ringkasan', 'tanggal', 'kategori', 'penulis', 'sampul', 'unggulan'];
-const MONTHS = [
-  'Januari',
-  'Februari',
-  'Maret',
-  'April',
-  'Mei',
-  'Juni',
-  'Juli',
-  'Agustus',
-  'September',
-  'Oktober',
-  'November',
-  'Desember',
-];
 
 /** Front matter `---` ... `---` di awal berkas dan badan sesudahnya. */
 export function parseFrontMatter(source: string): { meta: Record<string, string>; body: string } {
@@ -66,13 +41,6 @@ export function parseFrontMatter(source: string): { meta: Record<string, string>
     meta[key] = line.slice(colon + 1).trim();
   }
   return { meta, body: text.slice(end + 5) };
-}
-
-/** Tanggal `YYYY-MM-DD` dalam bahasa Indonesia, misalnya `14 November 2026`. */
-export function formatDate(iso: string): string {
-  if (!DATE.test(iso)) throw new Error(`tanggal tidak sah: ${iso}`);
-  const [year, month, day] = iso.split('-').map(Number);
-  return `${day} ${MONTHS[month - 1]} ${year}`;
 }
 
 /** Satu artikel dari isi berkas `posts/<slug>.md`. */
