@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, Globe, Moon, Sun } from 'lucide-react';
-import { formatDate, type Post } from '@/lib/postMeta';
+import { formatDate, postText, type Post } from '@/lib/postMeta';
 import { useSite } from './providers';
 
 export const EXPLORER_URL = 'https://demo-explorer.zevrigo.online';
@@ -108,22 +108,24 @@ export function SiteFooter() {
   );
 }
 
-/** Baris kecil: kategori · tanggal · menit baca. */
+/** Baris kecil: kategori · tanggal · menit baca (kategori & menit baca mengikuti bahasa aktif). */
 export function Kicker({ post }: { post: Post }) {
-  const { t } = useSite();
+  const { lang, t } = useSite();
+  const text = postText(post, lang);
   return (
     <div className={`flex flex-wrap items-center gap-2 text-xs ${MUTED}`}>
-      <span className="font-semibold text-[#0F766E] dark:text-[#2DD4BF]">{post.category}</span>
+      <span className="font-semibold text-[#0F766E] dark:text-[#2DD4BF]">{t.category[post.category]}</span>
       <span aria-hidden="true">·</span>
       <time dateTime={post.date}>{formatDate(post.date)}</time>
       <span aria-hidden="true">·</span>
-      <span>{t.kicker.readingTime(post.readingMinutes)}</span>
+      <span>{t.kicker.readingTime(text.readingMinutes)}</span>
     </div>
   );
 }
 
 /** Sampul artikel, atau bidang tipografis bila artikel tanpa sampul. */
 export function Cover({ post, className = '' }: { post: Post; className?: string }) {
+  const { t } = useSite();
   if (post.cover) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
@@ -136,14 +138,15 @@ export function Cover({ post, className = '' }: { post: Post; className?: string
       className={`flex h-full w-full items-end bg-[#F4F3EE] dark:bg-[#18181B] p-6 ${className}`}
     >
       <span className="font-serif text-3xl md:text-4xl font-semibold leading-none text-[#0F766E]/25 dark:text-[#2DD4BF]/20">
-        {post.category}
+        {t.category[post.category]}
       </span>
     </div>
   );
 }
 
 export function FeaturedPost({ post }: { post: Post }) {
-  const { t } = useSite();
+  const { lang, t } = useSite();
+  const text = postText(post, lang);
   return (
     <article className={`border ${BORDER} bg-[#FAF9F6] dark:bg-[#121215] overflow-hidden`}>
       <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
@@ -155,10 +158,10 @@ export function FeaturedPost({ post }: { post: Post }) {
                 href={`/artikel/${post.slug}/`}
                 className="hover:text-[#0F766E] dark:hover:text-[#2DD4BF] transition-colors"
               >
-                {post.title}
+                {text.title}
               </Link>
             </h2>
-            <p className={`text-base leading-relaxed max-w-2xl ${MUTED}`}>{post.summary}</p>
+            <p className={`text-base leading-relaxed max-w-2xl ${MUTED}`}>{text.summary}</p>
           </div>
           <div className={`pt-5 border-t ${BORDER} flex flex-wrap items-center justify-between gap-4 text-xs ${MUTED}`}>
             <span className="font-medium text-[#18181B] dark:text-[#F4F4F5]">{post.author}</span>
@@ -180,7 +183,8 @@ export function FeaturedPost({ post }: { post: Post }) {
 }
 
 export function PostCard({ post }: { post: Post }) {
-  const { t } = useSite();
+  const { lang, t } = useSite();
+  const text = postText(post, lang);
   return (
     <article className={`flex flex-col justify-between border ${BORDER} bg-[#FAF9F6] dark:bg-[#121215] overflow-hidden`}>
       <div>
@@ -194,10 +198,10 @@ export function PostCard({ post }: { post: Post }) {
               href={`/artikel/${post.slug}/`}
               className="hover:text-[#0F766E] dark:hover:text-[#2DD4BF] transition-colors"
             >
-              {post.title}
+              {text.title}
             </Link>
           </h3>
-          <p className={`text-sm leading-relaxed ${MUTED}`}>{post.summary}</p>
+          <p className={`text-sm leading-relaxed ${MUTED}`}>{text.summary}</p>
         </div>
       </div>
       <div className={`mx-6 mb-6 pt-4 border-t ${BORDER} flex items-center justify-between gap-2 text-xs ${MUTED}`}>

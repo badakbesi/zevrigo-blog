@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { isSafeHref, parseInline, parseMarkdown, plainText, slugify } from './markdown';
-import { CATEGORIES, formatDate, loadPosts, parseFrontMatter, parsePost, splitFeatured } from './posts';
+import { CATEGORIES, formatDate, loadPosts, parseFrontMatter, parsePost, parsePostEn, postText, splitFeatured } from './posts';
 import {
   DEMO_RELEASES_URL,
   NODE_ANDROID_TAG,
@@ -109,15 +109,16 @@ describe('posts', () => {
     const post = parsePost('contoh-artikel', POST);
     expect(post).toMatchObject({
       slug: 'contoh-artikel',
-      title: 'Contoh: judul dengan titik dua',
       date: '2026-11-15',
       category: 'Panduan',
       author: 'Badak Besi',
       cover: null,
       featured: false,
-      readingMinutes: 1,
+      en: null,
     });
-    expect(post.blocks[0]).toEqual({
+    expect(post.id.title).toBe('Contoh: judul dengan titik dua');
+    expect(post.id.readingMinutes).toBe(1);
+    expect(post.id.blocks[0]).toEqual({
       kind: 'paragraph',
       inline: [{ kind: 'text', text: 'Paragraf pertama berlanjut di baris kedua.' }],
     });
@@ -138,6 +139,25 @@ describe('posts', () => {
     }
   });
 
+  it('parses the English pairing file and falls back to Indonesian when absent', () => {
+    const en = parsePostEn('contoh-artikel', '---\njudul: Example: title with a colon\nringkasan: Example summary.\n---\nFirst paragraph.\n');
+    expect(en).toMatchObject({ title: 'Example: title with a colon', summary: 'Example summary.', readingMinutes: 1 });
+    const post = parsePost('contoh-artikel', POST);
+    expect(postText(post, 'id')).toBe(post.id);
+    expect(postText(post, 'en')).toBe(post.id); // en: null -> jatuh balik ke Indonesia
+    post.en = en;
+    expect(postText(post, 'en')).toBe(en);
+    const badEn: [string, string][] = [
+      ['a', 'tanpa front matter'],
+      ['a', '---\njudul: a\n---\nisi'], // ringkasan wajib
+      ['a', '---\nringkasan: a\n---\nisi'], // judul wajib
+      ['a', '---\njudul: a\nringkasan: b\nkategori: Panduan\n---\nisi'], // kunci tidak dikenal untuk berkas .en
+    ];
+    for (const [slug, source] of badEn) {
+      expect(() => parsePostEn(slug, source)).toThrow();
+    }
+  });
+
   it('loads the published articles', () => {
     const posts = loadPosts();
     expect(posts.length).toBe(9);
@@ -152,7 +172,7 @@ describe('posts', () => {
       if (post.cover) {
         expect(fs.existsSync(path.join(process.cwd(), 'public', post.cover))).toBe(true);
       }
-      for (const block of post.blocks) {
+      for (const block of post.id.blocks) {
         const inline =
           block.kind === 'paragraph' || block.kind === 'quote'
             ? [block.inline]
@@ -190,7 +210,8 @@ describe('posts', () => {
       'vance-sterling',
     ];
     for (const post of loadPosts()) {
-      const text = `${post.title} ${post.summary} ${plainText(post.blocks)}`.toLowerCase();
+      const en = post.en;
+      const text = `${post.id.title} ${post.id.summary} ${plainText(post.id.blocks)} ${en ? `${en.title} ${en.summary} ${plainText(en.blocks)}` : ''}`.toLowerCase();
       for (const word of forbidden) {
         expect(text.includes(word), `${post.slug}: ${word}`).toBe(false);
       }

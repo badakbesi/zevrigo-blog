@@ -5,6 +5,8 @@
  * zevrigo-wallet/src/lib/i18n.ts: kamus id/en berbagi satu tipe Dict (diperiksa TypeScript agar kunci selalu sama).
  */
 
+import type { Category } from './postMeta';
+
 export type Lang = 'id' | 'en';
 export type Theme = 'light' | 'dark';
 
@@ -36,12 +38,23 @@ const id = {
     faucetDemo: 'Faucet demo',
     sourceCode: 'Kode sumber',
   },
+  category: {
+    Pengumuman: 'Pengumuman',
+    Panduan: 'Panduan',
+    Protokol: 'Protokol',
+    Tokenomik: 'Tokenomik',
+  } as Record<Category, string>,
   kicker: {
     readingTime: (n: number) => `${n} menit baca`,
   },
   post: {
     readArticle: 'Baca artikel',
     read: 'Baca',
+  },
+  article: {
+    trail: 'Jejak',
+    by: 'Oleh',
+    allArticles: 'Semua artikel',
   },
   home: {
     title: 'Catatan pengembangan Zevrigo',
@@ -129,12 +142,23 @@ const en: Dict = {
     faucetDemo: 'Demo faucet',
     sourceCode: 'Source code',
   },
+  category: {
+    Pengumuman: 'Announcement',
+    Panduan: 'Guide',
+    Protokol: 'Protocol',
+    Tokenomik: 'Tokenomics',
+  } as Record<Category, string>,
   kicker: {
     readingTime: (n: number) => (n === 1 ? '1 min read' : `${n} min read`),
   },
   post: {
     readArticle: 'Read article',
     read: 'Read',
+  },
+  article: {
+    trail: 'Trail',
+    by: 'By',
+    allArticles: 'All articles',
   },
   home: {
     title: 'Zevrigo development notes',

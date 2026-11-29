@@ -1,24 +1,32 @@
 /**
- * Artikel blog (TSK-M64): satu berkas Markdown per artikel di `posts/<slug>.md`, dibaca saat `next build`. Menerbitkan
- * artikel = commit berkas baru; tidak ada halaman admin atau penyimpanan di server.
+ * Artikel blog (TSK-M64): satu berkas Markdown per artikel di `posts/<slug>.md` (Indonesia, wajib), dengan pasangan
+ * opsional `posts/<slug>.en.md` (English) untuk terjemahan (Q219 - UI situs sudah dua bahasa sejak Q218, isi artikel
+ * menyusul per artikel). Dibaca saat `next build`. Menerbitkan artikel = commit berkas baru; tidak ada halaman admin
+ * atau penyimpanan di server.
  *
  * Front matter di antara dua baris `---`, satu `kunci: nilai` per baris:
- * `judul`, `ringkasan`, `tanggal` (YYYY-MM-DD), `kategori`, `penulis`, opsional `sampul` (`/sampul/<nama>.jpg`) dan
- * `unggulan` (`ya`). Front matter yang tidak lengkap atau tidak sah menghentikan build.
+ * - Berkas `.md` (Indonesia, wajib): `judul`, `ringkasan`, `tanggal` (YYYY-MM-DD), `kategori`, `penulis`, opsional
+ *   `sampul` (`/sampul/<nama>.jpg`) dan `unggulan` (`ya`).
+ * - Berkas `.en.md` (English, opsional): hanya `judul`, `ringkasan` (versi English). `tanggal`/`kategori`/`penulis`/
+ *   `sampul`/`unggulan` TIDAK ditulis ulang di sana - itu data bersama, hanya ada di berkas `.md` Indonesia. Kalau
+ *   berkas `.en.md` tidak ada, artikel itu tampil Indonesia saja di mode English juga (lihat postText() di postMeta.ts).
  *
- * Tipe `Post`/`Category` dan `formatDate` (tanpa node:fs) ada di lib/postMeta.ts (Q218), diimpor ulang di sini agar
- * kode lama yang mengimpor dari '@/lib/posts' tetap berjalan tanpa berubah.
+ * Front matter yang tidak lengkap atau tidak sah menghentikan build.
+ *
+ * Tipe `Post`/`PostText`/`Category`, `postText()`, dan `formatDate` (tanpa node:fs) ada di lib/postMeta.ts (Q218),
+ * diimpor ulang di sini agar kode lama yang mengimpor dari '@/lib/posts' tetap berjalan tanpa berubah.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { type Block, parseMarkdown, plainText } from './markdown';
-import { CATEGORIES, DATE, formatDate, type Category, type Post } from './postMeta';
+import { CATEGORIES, DATE, formatDate, postText, type Category, type Post, type PostText } from './postMeta';
 
-export { CATEGORIES, formatDate, type Category, type Post };
+export { CATEGORIES, formatDate, postText, type Category, type Post, type PostText };
 
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const COVER = /^\/sampul\/[a-z0-9]+(-[a-z0-9]+)*\.jpg$/;
-const KEYS = ['judul', 'ringkasan', 'tanggal', 'kategori', 'penulis', 'sampul', 'unggulan'];
+const SHARED_KEYS = ['judul', 'ringkasan', 'tanggal', 'kategori', 'penulis', 'sampul', 'unggulan'];
+const EN_KEYS = ['judul', 'ringkasan'];
 
 /** Front matter `---` ... `---` di awal berkas dan badan sesudahnya. */
 export function parseFrontMatter(source: string): { meta: Record<string, string>; body: string } {
@@ -36,17 +44,26 @@ export function parseFrontMatter(source: string): { meta: Record<string, string>
     const colon = line.indexOf(':');
     if (colon <= 0) throw new Error(`baris front matter tidak sah: ${line}`);
     const key = line.slice(0, colon).trim();
-    if (!KEYS.includes(key)) throw new Error(`kunci front matter tidak dikenal: ${key}`);
     if (key in meta) throw new Error(`kunci front matter ganda: ${key}`);
     meta[key] = line.slice(colon + 1).trim();
   }
   return { meta, body: text.slice(end + 5) };
 }
 
-/** Satu artikel dari isi berkas `posts/<slug>.md`. */
+function parseBody(slug: string, body: string): { blocks: Block[]; readingMinutes: number } {
+  const blocks = parseMarkdown(body);
+  if (blocks.length === 0) throw new Error(`${slug}: badan artikel kosong`);
+  const words = plainText(blocks).split(/\s+/).filter(Boolean).length;
+  return { blocks, readingMinutes: Math.max(1, Math.ceil(words / 200)) };
+}
+
+/** Satu artikel dari isi berkas `posts/<slug>.md` (Indonesia, wajib data bersama + teks). */
 export function parsePost(slug: string, source: string): Post {
   if (!SLUG.test(slug)) throw new Error(`nama berkas artikel tidak sah: ${slug}`);
   const { meta, body } = parseFrontMatter(source);
+  for (const key of Object.keys(meta)) {
+    if (!SHARED_KEYS.includes(key)) throw new Error(`kunci front matter tidak dikenal: ${key}`);
+  }
   const need = (key: string): string => {
     const value = meta[key];
     if (!value) throw new Error(`${slug}: front matter ${key} wajib diisi`);
@@ -64,29 +81,46 @@ export function parsePost(slug: string, source: string): Post {
   if (meta.unggulan !== undefined && meta.unggulan !== 'ya') {
     throw new Error(`${slug}: unggulan hanya boleh ya`);
   }
-  const blocks = parseMarkdown(body);
-  if (blocks.length === 0) throw new Error(`${slug}: badan artikel kosong`);
-  const words = plainText(blocks).split(/\s+/).filter(Boolean).length;
+  const { blocks, readingMinutes } = parseBody(slug, body);
   return {
     slug,
-    title: need('judul'),
-    summary: need('ringkasan'),
     date,
     category: category as Category,
     author: need('penulis'),
     cover,
     featured,
-    blocks,
-    readingMinutes: Math.max(1, Math.ceil(words / 200)),
+    id: { title: need('judul'), summary: need('ringkasan'), blocks, readingMinutes },
+    en: null,
   };
+}
+
+/** Teks English dari berkas pasangan `posts/<slug>.en.md`, hanya `judul`/`ringkasan` + badan. */
+export function parsePostEn(slug: string, source: string): PostText {
+  const { meta, body } = parseFrontMatter(source);
+  for (const key of Object.keys(meta)) {
+    if (!EN_KEYS.includes(key)) throw new Error(`${slug}.en: kunci front matter tidak dikenal: ${key}`);
+  }
+  const need = (key: string): string => {
+    const value = meta[key];
+    if (!value) throw new Error(`${slug}.en: front matter ${key} wajib diisi`);
+    return value;
+  };
+  const { blocks, readingMinutes } = parseBody(`${slug}.en`, body);
+  return { title: need('judul'), summary: need('ringkasan'), blocks, readingMinutes };
 }
 
 /** Semua artikel di `dir` (bawaan `posts/` di folder blog), terbaru dulu; tanggal sama diurutkan menurut slug. */
 export function loadPosts(dir: string = path.join(process.cwd(), 'posts')): Post[] {
-  const files = fs.readdirSync(dir).filter((name) => name.endsWith('.md'));
-  const posts = files.map((name) =>
-    parsePost(name.slice(0, -3), fs.readFileSync(path.join(dir, name), 'utf8'))
-  );
+  const files = fs.readdirSync(dir).filter((name) => name.endsWith('.md') && !name.endsWith('.en.md'));
+  const posts = files.map((name) => {
+    const slug = name.slice(0, -3);
+    const post = parsePost(slug, fs.readFileSync(path.join(dir, name), 'utf8'));
+    const enPath = path.join(dir, `${slug}.en.md`);
+    if (fs.existsSync(enPath)) {
+      post.en = parsePostEn(slug, fs.readFileSync(enPath, 'utf8'));
+    }
+    return post;
+  });
   return posts.sort((a, b) => (a.date === b.date ? a.slug.localeCompare(b.slug) : b.date.localeCompare(a.date)));
 }
 
