@@ -43,6 +43,9 @@ export function SiteHeader() {
           <Link href="/unduh/" className="hover:text-[#0F766E] dark:hover:text-[#2DD4BF] transition-colors">
             {t.header.navUnduh}
           </Link>
+          <Link href="/docs/" className="hover:text-[#0F766E] dark:hover:text-[#2DD4BF] transition-colors">
+            {t.header.navDokumentasi}
+          </Link>
           <ExternalLink href={EXPLORER_URL}>{t.header.navExplorer}</ExternalLink>
           <ExternalLink href={FAUCET_URL}>{t.header.navFaucet}</ExternalLink>
           <ExternalLink href={REPO_URL}>{t.header.navGithub}</ExternalLink>
