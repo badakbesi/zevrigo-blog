@@ -90,8 +90,8 @@ export const UNDUHAN: Unduhan[] = [
       WALLET_RELEASES_URL,
       WALLET_TAG,
       'zevrigo-wallet-0.3.2-x64-setup.exe',
-      'e8de5eed972c51f722c46e18a45a53b41e1ff5dd710c06856ea15d995f80b2f9',
-      '3,4 MB',
+      'f63821c25d017fc71687ccd9b4e87477b304d0653b22bd5bf51d2f7566ca5c33',
+      '3,5 MB',
     ),
     catatan: [
       'Dibangun GitHub Actions dari kode sumber pada tag wallet-v0.3.2.',
@@ -112,8 +112,8 @@ export const UNDUHAN: Unduhan[] = [
       WALLET_RELEASES_URL,
       WALLET_TAG,
       'zevrigo-wallet-0.3.2-x86_64.AppImage',
-      'a943ab7b9433c8a1bbfff9c61ee2f3aaa821c4c926fb697dc19568faa93e34f0',
-      '80,8 MB',
+      'dc1174eeec5f8c5e9633903925368c482ed51b7c1a2738119c78ecd8726893d9',
+      '84,8 MB',
     ),
     catatan: [
       'Dibangun GitHub Actions di ubuntu-22.04 dari kode sumber pada tag wallet-v0.3.2, sama dengan installer Windows.',
@@ -156,8 +156,8 @@ export const UNDUHAN: Unduhan[] = [
       EXPLORER_RELEASES_URL,
       EXPLORER_TAG,
       'zevrigo-explorer-0.1.1-x64-setup.exe',
-      '02357c3e4bfc326cf593c012c9fb872ee09bf1adf07d40b7ffe83fa26bb74074',
-      '1,8 MB',
+      'f6f477d18e2711248249ee12fe42cb29431051d4e493b5d0e931f948cdb10858',
+      '1,9 MB',
     ),
     catatan: [
       'Membuka explorer resmi demo-explorer.zevrigo.online di jendela aplikasinya sendiri.',
@@ -177,8 +177,8 @@ export const UNDUHAN: Unduhan[] = [
       EXPLORER_RELEASES_URL,
       EXPLORER_TAG,
       'zevrigo-explorer-0.1.1-x86_64.AppImage',
-      '3d527f0c8c5e6efd53993f5d96e9ca7f29903bc15b7b8f4b18bc014711157bbc',
-      '77,8 MB',
+      'a7fbacc02a1603aa1f7e547ab3ddcfa6dafb2807422205cf487d716a7e158db2',
+      '81,5 MB',
     ),
     catatan: [
       'Membuka explorer resmi demo-explorer.zevrigo.online di jendela aplikasinya sendiri.',
