@@ -107,10 +107,14 @@ export function htmlFiles(outDir) {
 
 /** Isi `_headers` untuk folder `outDir`: `{ text, rules, pages }`. */
 export function buildHeaders(outDir) {
-  const notFound = path.join(outDir, '404.html');
-  const fallback = fs.existsSync(notFound) ? pagePolicy(fs.readFileSync(notFound)) : BASE_POLICY;
   const blocks = [
-    ['/*', ['X-Content-Type-Options: nosniff', 'Referrer-Policy: no-referrer', `Content-Security-Policy: ${fallback}`]],
+    // TIDAK menyetel Content-Security-Policy di sini (hanya nosniff + referrer). Setiap halaman nyata di bawah
+    // mendapat CSP lengkapnya sendiri lewat aturan khusus per halaman. Alasan: Cloudflare Pages _headers mencocokkan
+    // `/` (beranda) dan `/*` (aturan ini) dengan awalan literal yang SAMA ("/"), sehingga keduanya dianggap sama
+    // spesifik dan kebijakan CSP-nya DIGABUNG, bukan ditimpa `! Content-Security-Policy` seperti semestinya (berhasil
+    // untuk /unduh/, /artikel/... yang literalnya lebih panjang dari `/*`, jadi jelas lebih spesifik). Akibatnya hash
+    // skrip 404.html (fallback lama di sini) ikut memblokir skrip beranda yang sah. Ditemukan dan diperbaiki Q219d.
+    ['/*', ['X-Content-Type-Options: nosniff', 'Referrer-Policy: no-referrer']],
     ['/_next/static/*', ['Cache-Control: public, max-age=31536000, immutable']],
     ['https://:project.pages.dev/*', ['X-Robots-Tag: noindex']],
   ];

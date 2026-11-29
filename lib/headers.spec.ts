@@ -72,12 +72,29 @@ describe('headers', () => {
       expect(rule('https://:project.pages.dev/*')).toBeGreaterThan(rule('/*'));
       expect(rule('/')).toBeGreaterThan(rule('/*'));
       expect(rule('/artikel/a/')).toBeGreaterThan(rule('/*'));
-      expect(lines[rule('/*') + 3]).toContain("'sha256-qznLcsROx4GACP2dm0UCKCzCG+HiZ1guq6ZZDob/Tng='");
+      expect(lines[rule('/*') + 1]).toBe('  X-Content-Type-Options: nosniff');
+      expect(lines[rule('/*') + 2]).toBe('  Referrer-Policy: no-referrer');
+      expect(lines[rule('/*') + 3]).toBe('');
       expect(lines[rule('/') + 1]).toBe('  ! Content-Security-Policy');
       expect(lines[rule('/') + 2]).toBe(`  Content-Security-Policy: ${pagePolicy(HTML)}`);
       expect(lines[rule('/artikel/a/') + 2]).toBe(`  Content-Security-Policy: ${BASE_POLICY}`);
       expect(text.includes('404.html')).toBe(false);
       expect(Math.max(...lines.map((line) => line.length))).toBeLessThanOrEqual(MAX_LINE);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('never sets Content-Security-Policy on the catch-all /* rule, so no route can get two combined CSP headers', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'zevrigo-headers-'));
+    try {
+      fs.writeFileSync(path.join(dir, 'index.html'), HTML);
+      fs.writeFileSync(path.join(dir, '404.html'), "<script>alert('Hello, world.');</script>");
+      const { text } = buildHeaders(dir);
+      const lines = text.split('\n');
+      const star = lines.indexOf('/*');
+      const block = lines.slice(star, lines.indexOf('', star));
+      expect(block.some((line) => line.includes('Content-Security-Policy'))).toBe(false);
     } finally {
       fs.rmSync(dir, { recursive: true, force: true });
     }
