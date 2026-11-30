@@ -219,7 +219,7 @@ export const UNDUHAN: Unduhan[] = [
       DEMO_RELEASES_URL,
       NODE_TAG,
       'zevrigo-node-0.1.0-x64-setup.exe',
-      '0a48a7f4d9fcd16fdd35219298fae40595db9e50acc62b8b7ee14cd60dabb141',
+      'bd4ae5ff7d06493463f2cf384a8ba40c5ca2f3e7fba146a02715efcd374b6b0f',
       '6,1 MB',
     ),
     catatan: [
@@ -242,7 +242,7 @@ export const UNDUHAN: Unduhan[] = [
       DEMO_RELEASES_URL,
       NODE_TAG,
       'zevrigo-node-0.1.0-x86_64.AppImage',
-      'd764310e599d56dd4e1059aee396f25b363784575989c70a76118db3adb4c3a2',
+      '2f953aa7bc305e4bcdf8a3bf7569066457c425bf159bb84941650578da066f2e',
       '91,1 MB',
     ),
     catatan: [
