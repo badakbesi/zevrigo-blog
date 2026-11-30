@@ -264,7 +264,7 @@ export const UNDUHAN: Unduhan[] = [
       DEMO_RELEASES_URL,
       NODE_ANDROID_TAG,
       'zevrigo-node-0.1.0-android.apk',
-      'b5570bbb5c3b3ed20e543b7c2da6a3f2876fadc4c2de752cd2eb5f6969db96b1',
+      '96ad71af792110fcb62d5c7b4de49e4df442a56bc53a66d0dea06455e6114029',
       '26,4 MB',
     ),
     catatan: [
