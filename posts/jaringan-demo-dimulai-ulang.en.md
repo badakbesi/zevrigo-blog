@@ -1,5 +1,5 @@
 ---
-judul: Zevrigo demo network restarted on 19 November 2026
+judul: Zevrigo regtest network restarted on 19 November 2026
 ringkasan: All blocks, transactions, and demo balances before 19 November 2026 were deleted. A new seed address, eight new pockets, and an honest look at the demo network's limits.
 ---
 > Note, 28 November 2026: the demo network restarted again. The seed address and pockets in this article no longer apply. See the [28 November 2026 announcement](/artikel/jaringan-demo-dimulai-ulang-28-november/).

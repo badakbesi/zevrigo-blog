@@ -1,10 +1,10 @@
 ---
-judul: Zevrigo demo network launches, with a genesis ceremony at block 100
+judul: Zevrigo regtest network launches, with a genesis ceremony at block 100
 ringkasan: On 14 November 2026 the regtest demo chain started again from zero. The 10 million ZVRG genesis allocation was split into 8 pockets in a single transaction you can check for yourself.
 ---
 > **Note, 19 November 2026:** the chain described in this article has since been deleted when the demo network restarted. The transactions, blocks, and pocket addresses below no longer exist on the current chain. See [Demo network restarted](/artikel/jaringan-demo-dimulai-ulang/).
 
-In the early hours of 14 November 2026, the Zevrigo demo network was restarted from the genesis block. The previous test chain, around 870 blocks, was stopped. A new chain was created with one purpose: anyone can try the wallet, request demo coins, and send a transaction without having to run their own node.
+In the early hours of 14 November 2026, the Zevrigo regtest network was restarted from the genesis block. The previous test chain, around 870 blocks, was stopped. A new chain was created with one purpose: anyone can try the wallet, request demo coins, and send a transaction without having to run their own node.
 
 ## This is a demo network, not mainnet
 

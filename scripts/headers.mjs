@@ -2,7 +2,7 @@
  * Berkas `_headers` Cloudflare Pages untuk hasil `next build` (TSK-M71, pencipta 21 November 2026: blog di Cloudflare Pages
  * terhubung GitHub). Dijalankan `npm run build` sesudah `next build`: `node scripts/headers.mjs [folder-out]`.
  *
- * Kepala keamanan sama dengan penyajian `zevrigo-demo web` (MOD-18, `src/site`) sebelumnya: `nosniff`, tanpa referrer, dan
+ * Kepala keamanan sama dengan penyajian `zevrigo-regtest web` (MOD-18, `src/site`) sebelumnya: `nosniff`, tanpa referrer, dan
  * kebijakan keamanan konten dengan hash SHA-256 (base64) setiap skrip inline halaman itu. Skrip inline dicari dengan aturan
  * yang sama persis dengan `inline_scripts` Rust (vektor uji yang sama di `lib/headers.spec.ts`).
  *
@@ -16,7 +16,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-/** Kebijakan dasar, sama dengan `CONTENT_SECURITY_POLICY` di `zevrigo-demo/src/site/mod.rs`. */
+/** Kebijakan dasar, sama dengan `CONTENT_SECURITY_POLICY` di `zevrigo-regtest/src/site/mod.rs`. */
 export const BASE_POLICY = [
   "default-src 'none'",
   "script-src 'self'",

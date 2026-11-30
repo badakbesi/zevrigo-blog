@@ -1,4 +1,4 @@
-# Blog resmi Zevrigo (DEC-37): situs statis Next.js, disajikan zevrigo-demo mode web.
+# Blog resmi Zevrigo (DEC-37): situs statis Next.js, disajikan zevrigo-regtest mode web.
 .PHONY: blog-check check-all
 
 blog-check:

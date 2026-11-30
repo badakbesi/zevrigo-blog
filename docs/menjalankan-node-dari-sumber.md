@@ -71,5 +71,7 @@ Kode inti (konsensus, P2P, RPC) ada di [zevrigo](https://github.com/badakbesi/ze
 |---|---|
 | [zevrigo-wallet](https://github.com/badakbesi/zevrigo-wallet) | Wallet desktop Windows dan Android |
 | [zevrigo-explorer](https://github.com/badakbesi/zevrigo-explorer) | Explorer: indexer, API JSON, antarmuka web |
-| [zevrigo-demo](https://github.com/badakbesi/zevrigo-demo) | Layanan jaringan demo, paket Docker, Zevrigo Node |
+| [zevrigo-regtest](https://github.com/badakbesi/zevrigo-regtest) | Layanan jaringan demo, paket Docker |
+| [zevrigo-node-desktop](https://github.com/badakbesi/zevrigo-node-desktop) | Zevrigo Node untuk Windows dan Linux (node dan penambang di komputer sendiri) |
+| [zevrigo-node-vps-remote](https://github.com/badakbesi/zevrigo-node-vps-remote) | Zevrigo Node untuk Android (kendali node di VPS milik Anda lewat SSH) |
 | [zevrigo-blog](https://github.com/badakbesi/zevrigo-blog) | Blog resmi dan dokumentasi ini |

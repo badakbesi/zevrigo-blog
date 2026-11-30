@@ -1,5 +1,5 @@
 ---
-judul: Zevrigo demo network restarted on 28 November 2026
+judul: Zevrigo regtest network restarted on 28 November 2026
 ringkasan: All blocks, transactions, and demo balances before 28 November 2026 were deleted. A new seed address, eight new pockets, one official server, and what it means for the wallet and Zevrigo Node.
 ---
 **The regtest demo network restarted on 28 November 2026.** All blocks, transactions, and demo balances before that date were deleted. New seed address:

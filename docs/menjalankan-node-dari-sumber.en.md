@@ -69,5 +69,7 @@ The core code (consensus, P2P, RPC) lives in [zevrigo](https://github.com/badakb
 |---|---|
 | [zevrigo-wallet](https://github.com/badakbesi/zevrigo-wallet) | Desktop wallet for Windows and Android |
 | [zevrigo-explorer](https://github.com/badakbesi/zevrigo-explorer) | Explorer: indexer, JSON API, web interface |
-| [zevrigo-demo](https://github.com/badakbesi/zevrigo-demo) | Demo network services, Docker packages, Zevrigo Node |
+| [zevrigo-regtest](https://github.com/badakbesi/zevrigo-regtest) | Demo network services, Docker packages |
+| [zevrigo-node-desktop](https://github.com/badakbesi/zevrigo-node-desktop) | Zevrigo Node for Windows and Linux (node and miner on your own computer) |
+| [zevrigo-node-vps-remote](https://github.com/badakbesi/zevrigo-node-vps-remote) | Zevrigo Node for Android (control a node on your own VPS over SSH) |
 | [zevrigo-blog](https://github.com/badakbesi/zevrigo-blog) | Official blog and this documentation |

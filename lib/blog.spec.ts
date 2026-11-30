@@ -232,7 +232,7 @@ describe('unduhan', () => {
       'node-linux',
       'node-android',
     ]);
-    const repo = { Wallet: 'zevrigo-wallet', Explorer: 'zevrigo-explorer', Node: 'zevrigo-demo' } as const;
+    const repo = { Wallet: 'zevrigo-wallet', Explorer: 'zevrigo-explorer', Node: 'zevrigo-regtest' } as const;
     const akhiran = { Windows: '-x64-setup.exe', Linux: '-x86_64.AppImage', Android: '-android.apk' } as const;
     for (const item of UNDUHAN) {
       expect(item.versi).toMatch(/^\d+\.\d+\.\d+$/);
@@ -258,9 +258,9 @@ describe('unduhan', () => {
     expect(SIDIK_SERTIFIKAT_APK).toMatch(/^[0-9a-f]{64}$/);
   });
 
-  it('points the participant packages to the published zevrigo-demo release', () => {
+  it('points the participant packages to the published zevrigo-regtest release', () => {
     expect(PAKET_TAG).toBe('peserta-demo-zevrigo');
-    expect(NODE_TAG).toBe('zevrigo-demo-gui');
+    expect(NODE_TAG).toBe('zevrigo-regtest-gui');
     expect(PAKET_PESERTA.map((item) => item.id)).toEqual(['paket-linux', 'paket-windows']);
     const akhiran = { Linux: '-linux-x86_64.tar.gz', Windows: '-windows-x64.zip' } as const;
     for (const item of PAKET_PESERTA) {
@@ -282,7 +282,12 @@ describe('unduhan', () => {
     const versions: [string, string[]][] = [
       ['Wallet', ['zevrigo-wallet', 'src-tauri', 'tauri.conf.json']],
       ['Explorer', ['zevrigo-explorer', 'app', 'src-tauri', 'tauri.conf.json']],
-      ['Node', ['zevrigo-demo', 'app', 'src-tauri', 'tauri.conf.json']],
+      // 'Node' DIHAPUS dari daftar ini 30 Nov 2026 (Q225/Q227): zevrigo-regtest/app/ terhapus total (dipindah ke
+      // repo zevrigo-node-desktop + zevrigo-node-vps-remote), jadi existsSync di bawah akan diam-diam skip
+      // SELAMANYA, bukan sementara -- itu bug tersembunyi (uji terlihat hijau padahal tidak memeriksa apa pun).
+      // Entri UNDUHAN Node sengaja tetap menunjuk rilis ARSIP lama (keputusan pencipta 30 Nov 20.38) sampai rilis
+      // sungguhan baru ada di kedua repo baru -- lalu baris ini ditulis ulang sebagai dua entri terpisah (versi
+      // independen sekarang): Node Desktop -> zevrigo-node-desktop, Node Android -> zevrigo-node-vps-remote.
     ];
     for (const [aplikasi, parts] of versions) {
       const conf = path.join(process.cwd(), '..', ...parts);

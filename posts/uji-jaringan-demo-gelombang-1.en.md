@@ -1,8 +1,8 @@
 ---
-judul: Join testing the Zevrigo demo network, wave 1
+judul: Join testing the Zevrigo regtest network, wave 1
 ringkasan: We're inviting 5 to 10 people to try the Zevrigo wallet on Windows or Android for a week — grab demo coins from the faucet, send them to each other, and tell us what doesn't work.
 ---
-We're opening wave 1 testing of the Zevrigo demo network to 5 to 10 directly invited people, for one week from
+We're opening wave 1 testing of the Zevrigo regtest network to 5 to 10 directly invited people, for one week from
 when the invitation is sent. The goal is simple: see whether someone who has never used Zevrigo can install the wallet, get
 demo coins, and send a transaction without help, and find problems that aren't visible from our own devices.
 

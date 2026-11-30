@@ -4,7 +4,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { BASE_POLICY, MAX_LINE, buildHeaders, inlineScripts, pagePolicy, routeFor } from '../scripts/headers.mjs';
 
-// Vektor yang sama dengan `page_policy_hashes_inline_scripts` di zevrigo-demo/src/site/tests.rs (TSK-M71).
+// Vektor yang sama dengan `page_policy_hashes_inline_scripts` di zevrigo-regtest/src/site/tests.rs (TSK-M71).
 const HTML = [
   '<script src="/_next/static/chunks/a1b2.js" async=""></script>',
   '<script>(self.__next_f=self.__next_f||[]).push([0])</script>',
@@ -15,14 +15,14 @@ const HTML = [
 ].join('');
 
 describe('headers', () => {
-  it('uses the same base policy as zevrigo-demo web', () => {
+  it('uses the same base policy as zevrigo-regtest web', () => {
     expect(BASE_POLICY).toBe(
       "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; " +
         "connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
     );
   });
 
-  it('hashes inline scripts exactly like zevrigo-demo web', () => {
+  it('hashes inline scripts exactly like zevrigo-regtest web', () => {
     expect(inlineScripts(HTML).map((script) => Buffer.from(script).toString())).toEqual([
       '(self.__next_f=self.__next_f||[]).push([0])',
       String.raw`self.__next_f.push([1,"0:[\"$\",\"html\"]\n"])`,

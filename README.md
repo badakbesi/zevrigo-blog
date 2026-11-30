@@ -31,11 +31,11 @@ menaruh artikel di atas halaman depan. Tulis hanya fakta yang bisa diperiksa; uj
 ```bash
 npm ci --ignore-scripts          # paket dari package-lock.json
 npm run check                    # typecheck, uji (vitest), build -> out/
-(di ../zevrigo-demo) cargo run -- web --web-dir ../zevrigo-blog/out   # pratinjau di http://127.0.0.1:28807/
+(di ../zevrigo-regtest) cargo run -- web --web-dir ../zevrigo-blog/out   # pratinjau di http://127.0.0.1:28807/
 ```
 
 `make blog-check`. `npm run build` juga menulis `out/_headers` (`scripts/headers.mjs`): kepala keamanan dan kebijakan
-keamanan konten dengan hash skrip inline setiap halaman, aturan yang sama dengan `zevrigo-demo web`.
+keamanan konten dengan hash skrip inline setiap halaman, aturan yang sama dengan `zevrigo-regtest web`.
 
 ## Cloudflare Pages (TSK-M71)
 
@@ -50,7 +50,7 @@ Proyek Pages terhubung ke repo GitHub ini, cabang produksi `main`: setiap push m
 | Node.js | dari `.node-version` (sama dengan image Docker) |
 
 Uji yang membaca repo `zevrigo-wallet` dan `zevrigo-explorer` di folder sebelah dilewati bila repo itu tidak ada. Blog juga
-masih bisa disajikan `zevrigo-demo web` (image Docker) untuk pratinjau lokal.
+masih bisa disajikan `zevrigo-regtest web` (image Docker) untuk pratinjau lokal.
 
 Repo ini bagian dari **zevrigo_lab** (pemisahan repo 17 November 2026). Aturan proyek: [AGENTS.md](AGENTS.md).
 
