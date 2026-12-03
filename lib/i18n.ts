@@ -26,8 +26,9 @@ const id = {
     toggleTheme: 'Ganti tema',
   },
   demoNotice: {
-    label: 'Jaringan demo regtest.',
-    body: 'Koin ZVRG di jaringan demo tidak bernilai, tidak dijual, dan tidak ditukar ke mainnet. Chain demo bisa direset. Mainnet belum ada.',
+    label: 'Jaringan demo Regtest.',
+    body:
+      'Koin ZVRG di jaringan demo tidak memiliki nilai, tidak dijual, dan tidak dikonversi ke mainnet. Rantai demo dapat direset. Belum ada mainnet.',
   },
   footer: {
     brand: 'Zevrigo (ZVRG)',
@@ -124,6 +125,25 @@ const id = {
     firstTimeMid: '. Isi rilis ini ada di ',
     firstTimeArticleLink: 'artikel rilis wallet dan explorer',
     firstTimePost: '.',
+  },
+  network: {
+    dropdownLabel: 'Pilih jaringan',
+    overviewLink: 'Semua jaringan',
+    regtestLabel: 'Regtest',
+    regtestDesc: 'Jaringan demo yang aktif sekarang. Wallet, Explorer, dan Zevrigo Node tersedia di sini.',
+    testnetLabel: 'Testnet',
+    testnetDesc: 'Belum terbuka untuk publik. Menyusul setelah jaringan regtest.',
+    mainetLabel: 'Mainnet',
+    mainetDesc: 'Jaringan utama belum ada. Menyusul setelah testnet selesai diuji.',
+  },
+  overview: {
+    title: 'Pilih jaringan Zevrigo',
+    intro: 'Zevrigo berjalan di beberapa jaringan terpisah. Pilih salah satu untuk mengunduh aplikasinya.',
+    cardCta: 'Buka halaman unduh',
+  },
+  comingSoon: {
+    body: 'Aplikasi untuk jaringan ini belum dirilis. Kembali lagi nanti, atau pantau artikel di blog ini.',
+    back: 'Lihat semua jaringan',
   },
 };
 
@@ -240,6 +260,25 @@ const en: Dict = {
     firstTimeMid: '. Details of this release are in the ',
     firstTimeArticleLink: 'wallet and explorer release article',
     firstTimePost: '.',
+  },
+  network: {
+    dropdownLabel: 'Choose a network',
+    overviewLink: 'All networks',
+    regtestLabel: 'Regtest',
+    regtestDesc: 'The demo network that is active now. Wallet, Explorer, and Zevrigo Node are available here.',
+    testnetLabel: 'Testnet',
+    testnetDesc: 'Not open to the public yet. Coming after the regtest network.',
+    mainetLabel: 'Mainnet',
+    mainetDesc: 'The main network does not exist yet. Coming after testnet finishes testing.',
+  },
+  overview: {
+    title: 'Choose a Zevrigo network',
+    intro: 'Zevrigo runs on several separate networks. Pick one to download its app.',
+    cardCta: 'Open the download page',
+  },
+  comingSoon: {
+    body: 'The app for this network has not been released yet. Check back later, or follow the articles on this blog.',
+    back: 'See all networks',
   },
 };
 

@@ -7,6 +7,7 @@ import React from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, Download } from 'lucide-react';
 import { useSite } from './providers';
+import { JARINGAN, type Jaringan, type JaringanKey } from '@/lib/jaringan';
 import {
   DEMO_RELEASES_URL,
   EXPLORER_RELEASES_URL,
@@ -45,6 +46,43 @@ function InlineCode({ text }: { text: string }) {
         ),
       )}
     </>
+  );
+}
+
+/** Label dan ringkasan satu jaringan, dalam bahasa aktif (kunci dict rata, bukan bersarang di bawah `unduh`). */
+function networkText(key: JaringanKey, t: Dict) {
+  if (key === 'regtest') return { label: t.network.regtestLabel, desc: t.network.regtestDesc };
+  if (key === 'testnet') return { label: t.network.testnetLabel, desc: t.network.testnetDesc };
+  return { label: t.network.mainetLabel, desc: t.network.mainetDesc };
+}
+
+/** Baris tab jaringan (Regtest / Testnet / Mainnet), ditampilkan di atas ketiga halaman `/unduh/<jaringan>/`. */
+function NetworkTabs({ active }: { active: JaringanKey }) {
+  const { t } = useSite();
+  return (
+    <nav aria-label={t.network.dropdownLabel} className="flex flex-wrap gap-2">
+      {JARINGAN.map((n) => {
+        const { label } = networkText(n.key, t);
+        const isActive = n.key === active;
+        return (
+          <Link
+            key={n.key}
+            href={n.href}
+            aria-current={isActive ? 'page' : undefined}
+            className={`px-3.5 py-1.5 text-sm font-medium border transition-colors ${
+              isActive
+                ? 'bg-[#0F766E] dark:bg-[#2DD4BF] text-[#FAF9F6] dark:text-[#09090B] border-transparent'
+                : `${BORDER} ${MUTED} hover:text-[#0F766E] dark:hover:text-[#2DD4BF] hover:border-[#0F766E]/40 dark:hover:border-[#2DD4BF]/40`
+            }`}
+          >
+            {label}
+          </Link>
+        );
+      })}
+      <Link href="/unduh/" className={`px-3.5 py-1.5 text-sm font-medium ${MUTED} hover:text-[#0F766E] dark:hover:text-[#2DD4BF] transition-colors`}>
+        {t.network.overviewLink}
+      </Link>
+    </nav>
   );
 }
 
@@ -196,10 +234,11 @@ function Group({ aplikasi, judul, ringkas }: { aplikasi: Unduhan['aplikasi']; ju
   );
 }
 
-export function DownloadBody() {
+export function DownloadBody({ withTabs = false }: { withTabs?: boolean } = {}) {
   const { t } = useSite();
   return (
     <div className="pt-10 md:pt-14 mx-auto max-w-3xl space-y-10">
+      {withTabs && <NetworkTabs active="regtest" />}
       <header className="space-y-4">
         <h1 className="font-serif text-3xl md:text-5xl font-semibold leading-tight tracking-tight">{t.unduh.title}</h1>
         <p className={`text-base md:text-lg leading-relaxed ${MUTED}`}>
@@ -241,6 +280,73 @@ export function DownloadBody() {
         </Link>
         {t.unduh.firstTimePost}
       </p>
+    </div>
+  );
+}
+
+/** Satu kartu jaringan di halaman ringkasan `/unduh/`. */
+function NetworkCard({ jaringan, t }: { jaringan: Jaringan; t: Dict }) {
+  const { label, desc } = networkText(jaringan.key, t);
+  return (
+    <Link
+      href={jaringan.href}
+      className={`group block border ${BORDER} bg-[#FAF9F6] dark:bg-[#121215] p-6 md:p-8 space-y-4 hover:border-[#0F766E]/50 dark:hover:border-[#2DD4BF]/50 transition-colors`}
+    >
+      <div className="flex items-baseline justify-between gap-3">
+        <h3 className="font-serif text-2xl font-semibold">{label}</h3>
+        <span
+          className={`text-xs font-semibold ${
+            jaringan.status === 'tersedia' ? 'text-[#0F766E] dark:text-[#2DD4BF]' : 'text-amber-700 dark:text-amber-400'
+          }`}
+        >
+          {jaringan.status === 'tersedia' ? t.unduh.tersedia : t.unduh.segera}
+        </span>
+      </div>
+      <p className={`text-sm leading-relaxed ${MUTED}`}>{desc}</p>
+      <span className="inline-flex items-center gap-1 text-sm font-semibold text-[#0F766E] dark:text-[#2DD4BF] group-hover:underline underline-offset-4">
+        {t.overview.cardCta}
+        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+      </span>
+    </Link>
+  );
+}
+
+/** Halaman ringkasan `/unduh/`: pilih salah satu dari tiga jaringan. */
+export function DownloadOverviewBody() {
+  const { t } = useSite();
+  return (
+    <div className="pt-10 md:pt-14 mx-auto max-w-3xl space-y-10">
+      <header className="space-y-4">
+        <h1 className="font-serif text-3xl md:text-5xl font-semibold leading-tight tracking-tight">{t.overview.title}</h1>
+        <p className={`text-base md:text-lg leading-relaxed ${MUTED}`}>{t.overview.intro}</p>
+      </header>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        {JARINGAN.map((j) => (
+          <NetworkCard key={j.key} jaringan={j} t={t} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** Halaman "segera" untuk jaringan tanpa rilis (`/unduh/testnet/`, `/unduh/mainet/`). */
+export function ComingSoonBody({ network }: { network: 'testnet' | 'mainet' }) {
+  const { t } = useSite();
+  const { label, desc } = networkText(network, t);
+  return (
+    <div className="pt-10 md:pt-14 mx-auto max-w-3xl space-y-10">
+      <NetworkTabs active={network} />
+      <header className="space-y-4">
+        <h1 className="font-serif text-3xl md:text-5xl font-semibold leading-tight tracking-tight">{label}</h1>
+        <p className={`text-base md:text-lg leading-relaxed ${MUTED}`}>{desc}</p>
+      </header>
+      <section className={`border ${BORDER} bg-[#FAF9F6] dark:bg-[#121215] p-8 md:p-10 space-y-4 text-center`}>
+        <p className="text-sm font-semibold text-amber-700 dark:text-amber-400">{t.unduh.segera}</p>
+        <p className={`text-base leading-relaxed ${MUTED}`}>{t.comingSoon.body}</p>
+        <Link href="/unduh/" className={`inline-flex items-center gap-1 text-sm font-semibold ${LINK}`}>
+          {t.comingSoon.back}
+        </Link>
+      </section>
     </div>
   );
 }

@@ -2,7 +2,8 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ArrowUpRight, Globe, Moon, Sun } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Globe, Moon, Sun } from 'lucide-react';
+import { JARINGAN } from '@/lib/jaringan';
 import { formatDate, postText, type Post } from '@/lib/postMeta';
 import { useSite } from './providers';
 
@@ -25,6 +26,81 @@ function ExternalLink({ href, children }: { href: string; children: React.ReactN
   );
 }
 
+/** Label singkat satu jaringan dalam bahasa aktif, untuk dropdown Unduh di kepala situs. */
+function networkLabel(key: (typeof JARINGAN)[number]['key'], t: ReturnType<typeof useSite>['t']) {
+  if (key === 'regtest') return t.network.regtestLabel;
+  if (key === 'testnet') return t.network.testnetLabel;
+  return t.network.mainetLabel;
+}
+
+/** Dropdown "Unduh" di kepala situs: pilih jaringan (Regtest / Testnet / Mainnet) lalu buka halaman unduhnya. */
+function DownloadMenu() {
+  const { t } = useSite();
+  const [open, setOpen] = React.useState(false);
+  const ref = React.useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    if (!open) return;
+    function onDocClick(event: MouseEvent) {
+      if (ref.current && !ref.current.contains(event.target as Node)) setOpen(false);
+    }
+    function onKey(event: KeyboardEvent) {
+      if (event.key === 'Escape') setOpen(false);
+    }
+    document.addEventListener('mousedown', onDocClick);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDocClick);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
+
+  return (
+    <div ref={ref} className="relative">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-label={t.network.dropdownLabel}
+        className="inline-flex items-center gap-1 hover:text-[#0F766E] dark:hover:text-[#2DD4BF] transition-colors cursor-pointer"
+      >
+        {t.header.navUnduh}
+        <ChevronDown className={`h-3.5 w-3.5 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
+      </button>
+      {open && (
+        <div
+          role="menu"
+          className={`absolute left-0 top-full mt-2 min-w-[220px] border ${BORDER} bg-[#FAF9F6] dark:bg-[#09090B] shadow-lg z-20 py-1.5`}
+        >
+          {JARINGAN.map((n) => (
+            <Link
+              key={n.key}
+              href={n.href}
+              role="menuitem"
+              onClick={() => setOpen(false)}
+              className="block px-4 py-2.5 hover:bg-[#F4F3EE] dark:hover:bg-[#121215] transition-colors"
+            >
+              <span className="block text-sm font-medium text-[#18181B] dark:text-[#F4F4F5]">{networkLabel(n.key, t)}</span>
+              <span className={`block text-xs ${MUTED}`}>{n.status === 'tersedia' ? t.unduh.tersedia : t.unduh.segera}</span>
+            </Link>
+          ))}
+          <div className={`border-t ${BORDER} mt-1.5 pt-1.5`}>
+            <Link
+              href="/unduh/"
+              role="menuitem"
+              onClick={() => setOpen(false)}
+              className="block px-4 py-2 text-xs font-semibold text-[#0F766E] dark:text-[#2DD4BF] hover:underline"
+            >
+              {t.network.overviewLink}
+            </Link>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function SiteHeader() {
   const { lang, toggleLang, theme, toggleTheme, t } = useSite();
   return (
@@ -40,9 +116,7 @@ export function SiteHeader() {
           <Link href="/" className="hover:text-[#0F766E] dark:hover:text-[#2DD4BF] transition-colors">
             {t.header.navArtikel}
           </Link>
-          <Link href="/unduh/" className="hover:text-[#0F766E] dark:hover:text-[#2DD4BF] transition-colors">
-            {t.header.navUnduh}
-          </Link>
+          <DownloadMenu />
           <Link href="/docs/" className="hover:text-[#0F766E] dark:hover:text-[#2DD4BF] transition-colors">
             {t.header.navDokumentasi}
           </Link>
@@ -98,7 +172,7 @@ export function SiteFooter() {
         <div className="space-y-2 md:text-right">
           <p>{t.footer.noTrack}</p>
           <p className="space-x-4">
-            <Link href="/unduh/" className="hover:text-[#0F766E] dark:hover:text-[#2DD4BF] transition-colors">
+            <Link href="/unduh/regtest/" className="hover:text-[#0F766E] dark:hover:text-[#2DD4BF] transition-colors">
               {t.footer.downloadWallet}
             </Link>
             <ExternalLink href={EXPLORER_URL}>{t.footer.explorer}</ExternalLink>
