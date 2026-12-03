@@ -168,10 +168,17 @@ function PaketCard({ item, t }: { item: PaketPeserta; t: Dict }) {
     <section className={`border ${BORDER} bg-[#FAF9F6] dark:bg-[#121215] p-6 md:p-8 space-y-5`}>
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <h3 className="font-serif text-2xl font-semibold">{item.platform}</h3>
-        <span className="text-xs font-semibold text-[#0F766E] dark:text-[#2DD4BF]">{t.unduh.tersedia}</span>
+        <span
+          className={`text-xs font-semibold ${
+            item.status === 'tersedia' ? 'text-[#0F766E] dark:text-[#2DD4BF]' : 'text-amber-700 dark:text-amber-400'
+          }`}
+        >
+          {item.status === 'tersedia' ? t.unduh.tersedia : t.unduh.segera}
+        </span>
       </div>
       <p className={`text-sm ${MUTED}`}>{item.syarat}</p>
-      <div className="space-y-4">
+      {file && item.periksa && item.mulai && (
+        <div className="space-y-4">
         <a
           href={file.url}
           rel="noopener noreferrer"
@@ -209,7 +216,8 @@ function PaketCard({ item, t }: { item: PaketPeserta; t: Dict }) {
           {t.unduh.releasePage}
           <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
         </a>
-      </div>
+        </div>
+      )}
       <ul className={`list-disc pl-5 space-y-1.5 text-sm leading-relaxed ${MUTED}`}>
         {item.catatan.map((line) => (
           <li key={line}>{line}</li>
@@ -329,8 +337,8 @@ export function DownloadOverviewBody() {
   );
 }
 
-/** Halaman "segera" untuk jaringan tanpa rilis (`/unduh/testnet/`, `/unduh/mainet/`). */
-export function ComingSoonBody({ network }: { network: 'testnet' | 'mainet' }) {
+/** Halaman "segera" / kosong untuk jaringan tanpa daftar unduhan siap tampil (`/unduh/regtest/` sedang disusun ulang, `/unduh/testnet/`, `/unduh/mainet/`). */
+export function ComingSoonBody({ network }: { network: JaringanKey }) {
   const { t } = useSite();
   const { label, desc } = networkText(network, t);
   return (

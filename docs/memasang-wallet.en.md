@@ -32,4 +32,4 @@ If the number that comes out doesn't match exactly what's listed on the Download
 
 Those 24 words are your wallet's only backup — whoever holds them can spend your coins. The password only locks the phrase on this device and cannot restore the wallet without those 24 words.
 
-Wallet 0.3 uses the **Regtest** network directly, via the built-in demo gateway `demo-gerbang-rpc.zevrigo.online`. Continue to [Getting Demo Coins](/docs/mendapatkan-koin-demo/).
+Wallet 0.3 uses the **Regtest** network directly, via the built-in demo gateway `zevrigo-regtest-gerbang-rpc.zevrigo.online`. Continue to [Getting Demo Coins](/docs/mendapatkan-koin-demo/).

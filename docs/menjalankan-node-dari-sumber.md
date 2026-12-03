@@ -69,9 +69,9 @@ Kode inti (konsensus, P2P, RPC) ada di [zevrigo](https://github.com/badakbesi/ze
 
 | Repo | Isi |
 |---|---|
-| [zevrigo-wallet](https://github.com/badakbesi/zevrigo-wallet) | Wallet desktop Windows dan Android |
-| [zevrigo-explorer](https://github.com/badakbesi/zevrigo-explorer) | Explorer: indexer, API JSON, antarmuka web |
+| [zevrigo-wallet-regtest](https://github.com/badakbesi/zevrigo-wallet-regtest) | Wallet desktop Windows dan Android |
+| [zevrigo-explorer-regtest](https://github.com/badakbesi/zevrigo-explorer-regtest) | Explorer: indexer, API JSON, antarmuka web |
 | [zevrigo-regtest](https://github.com/badakbesi/zevrigo-regtest) | Layanan jaringan demo, paket Docker |
-| [zevrigo-node-desktop](https://github.com/badakbesi/zevrigo-node-desktop) | Zevrigo Node untuk Windows dan Linux (node dan penambang di komputer sendiri) |
-| [zevrigo-node-vps-remote](https://github.com/badakbesi/zevrigo-node-vps-remote) | Zevrigo Node untuk Android (kendali node di VPS milik Anda lewat SSH) |
+| [zevrigo-node-desktop-regtest](https://github.com/badakbesi/zevrigo-node-desktop-regtest) | Zevrigo Node untuk Windows dan Linux (node dan penambang di komputer sendiri) |
+| [zevrigo-node-vps-remote-regtest](https://github.com/badakbesi/zevrigo-node-vps-remote-regtest) | Zevrigo Node untuk Android (kendali node di VPS milik Anda lewat SSH) |
 | [zevrigo-blog](https://github.com/badakbesi/zevrigo-blog) | Blog resmi dan dokumentasi ini |

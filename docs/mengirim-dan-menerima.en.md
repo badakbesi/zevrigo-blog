@@ -16,7 +16,7 @@ The default fee is 1 quantum per byte, around 190 quanta for an ordinary transac
 
 ## Viewing history
 
-Transactions land in a block within about 2 minutes and appear in the **History** menu. The **Explorer** button on each entry opens that transaction directly in the [official explorer](https://demo-explorer.zevrigo.online).
+Transactions land in a block within about 2 minutes and appear in the **History** menu. The **Explorer** button on each entry opens that transaction directly in the [official explorer](https://zevrigo-regtest-explorer.zevrigo.online).
 
 ## App lock
 

@@ -7,7 +7,7 @@ The demo faucet hands out valueless ZVRG for trying the wallet and node, without
 ## Steps
 
 1. Open your wallet, choose the **Receive** menu, then copy your address or show its QR code. Regtest addresses always start with `rzvrg1q`.
-2. Open the [faucet page](https://demo-explorer.zevrigo.online/faucet/), paste that address, then press **Send coins**.
+2. Open the [faucet page](https://zevrigo-regtest-explorer.zevrigo.online/faucet/), paste that address, then press **Send coins**.
 3. Wait about 2 minutes for the transaction to land in a block (120-second target block time). Your wallet balance increases by 100 ZVRG.
 
 ## Faucet limits

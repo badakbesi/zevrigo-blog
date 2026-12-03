@@ -10,7 +10,7 @@ ringkasan: What data Zevrigo apps send, who can see it, and how to turn off the 
 
 ## What the demo gateway sees
 
-To show the balance and send coins, the wallet contacts one node — by default the public demo gateway `demo-gerbang-rpc.zevrigo.online`, run behind Cloudflare. That gateway can see:
+To show the balance and send coins, the wallet contacts one node — by default the public demo gateway `zevrigo-regtest-gerbang-rpc.zevrigo.online`, run behind Cloudflare. That gateway can see:
 
 - which addresses your wallet checks;
 - your IP address, through Cloudflare.

@@ -7,8 +7,6 @@ import { JARINGAN } from '@/lib/jaringan';
 import { formatDate, postText, type Post } from '@/lib/postMeta';
 import { useSite } from './providers';
 
-export const EXPLORER_URL = 'https://demo-explorer.zevrigo.online';
-export const FAUCET_URL = 'https://demo-explorer.zevrigo.online/faucet/';
 export const REPO_URL = 'https://github.com/badakbesi/zevrigo';
 
 const MUTED = 'text-[#52525B] dark:text-[#A1A1AA]';
@@ -120,8 +118,6 @@ export function SiteHeader() {
           <Link href="/docs/" className="hover:text-[#0F766E] dark:hover:text-[#2DD4BF] transition-colors">
             {t.header.navDokumentasi}
           </Link>
-          <ExternalLink href={EXPLORER_URL}>{t.header.navExplorer}</ExternalLink>
-          <ExternalLink href={FAUCET_URL}>{t.header.navFaucet}</ExternalLink>
           <ExternalLink href={REPO_URL}>{t.header.navGithub}</ExternalLink>
           <button
             type="button"
@@ -148,18 +144,6 @@ export function SiteHeader() {
   );
 }
 
-/** Pita peringatan jaringan demo, di setiap halaman. */
-export function DemoNotice() {
-  const { t } = useSite();
-  return (
-    <div role="note" className="border-b border-amber-500/40 bg-amber-500/10 px-5 md:px-8 py-2.5">
-      <p className="mx-auto max-w-6xl text-xs leading-relaxed text-amber-900 dark:text-amber-200">
-        <strong className="font-semibold">{t.demoNotice.label}</strong> {t.demoNotice.body}
-      </p>
-    </div>
-  );
-}
-
 export function SiteFooter() {
   const { t } = useSite();
   return (
@@ -175,8 +159,6 @@ export function SiteFooter() {
             <Link href="/unduh/regtest/" className="hover:text-[#0F766E] dark:hover:text-[#2DD4BF] transition-colors">
               {t.footer.downloadWallet}
             </Link>
-            <ExternalLink href={EXPLORER_URL}>{t.footer.explorer}</ExternalLink>
-            <ExternalLink href={FAUCET_URL}>{t.footer.faucetDemo}</ExternalLink>
             <ExternalLink href={REPO_URL}>{t.footer.sourceCode}</ExternalLink>
           </p>
         </div>

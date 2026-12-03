@@ -3,15 +3,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { isSafeHref, parseInline, parseMarkdown, plainText, slugify } from './markdown';
 import { CATEGORIES, formatDate, loadPosts, parseFrontMatter, parsePost, parsePostEn, postText, splitFeatured } from './posts';
-import {
-  DEMO_RELEASES_URL,
-  NODE_ANDROID_TAG,
-  NODE_TAG,
-  PAKET_PESERTA,
-  PAKET_TAG,
-  SIDIK_SERTIFIKAT_APK,
-  UNDUHAN,
-} from './unduhan';
+import { PAKET_PESERTA, SIDIK_SERTIFIKAT_APK, UNDUHAN } from './unduhan';
 
 const POST = `---
 judul: Contoh: judul dengan titik dua
@@ -220,7 +212,7 @@ describe('posts', () => {
 });
 
 describe('unduhan', () => {
-  it('points every file to the published GitHub releases', () => {
+  it('only "tersedia" entries point to a real published GitHub release; "segera" entries carry no file', () => {
     expect(UNDUHAN.map((item) => item.id)).toEqual([
       'wallet-windows',
       'wallet-linux',
@@ -232,68 +224,65 @@ describe('unduhan', () => {
       'node-linux',
       'node-android',
     ]);
-    const repo = { Wallet: 'zevrigo-wallet', Explorer: 'zevrigo-explorer', Node: 'zevrigo-regtest' } as const;
     const akhiran = { Windows: '-x64-setup.exe', Linux: '-x86_64.AppImage', Android: '-android.apk' } as const;
     for (const item of UNDUHAN) {
-      expect(item.versi).toMatch(/^\d+\.\d+\.\d+$/);
-      if (item.aplikasi === 'Node') {
-        expect(item.tag).toBe(item.platform === 'Android' ? NODE_ANDROID_TAG : NODE_TAG);
-      } else {
-        expect(item.tag.endsWith(`-v${item.versi}`)).toBe(true);
-      }
-      expect(item.rilisUrl).toBe(`https://github.com/badakbesi/${repo[item.aplikasi]}/releases`);
+      expect(['tersedia', 'segera']).toContain(item.status);
+      expect(item.rilisUrl).toMatch(/^https:\/\/github\.com\/badakbesi\/zevrigo-[\w-]+\/releases$/);
       expect(item.catatan.length).toBeGreaterThan(0);
-      expect(item.status).toBe('tersedia');
+      if (item.status === 'segera') {
+        expect(item.berkas, item.id).toBeUndefined();
+        continue;
+      }
+      // status === 'tersedia': versi, tag e berkas wajib ada dan konsisten satu sama lain.
+      expect(item.versi, item.id).toMatch(/^\d+\.\d+\.\d+$/);
+      expect(item.tag, item.id).toBeTruthy();
       const file = item.berkas;
-      expect(file).toBeDefined();
+      expect(file, item.id).toBeDefined();
       if (!file) continue;
       expect(file.url).toBe(`${item.rilisUrl}/download/${item.tag}/${file.nama}`);
       expect(file.halamanRilis).toBe(`${item.rilisUrl}/tag/${item.tag}`);
-      expect(file.nama).toContain(item.versi);
+      expect(file.nama).toContain(item.versi!);
       expect(file.nama.endsWith(akhiran[item.platform])).toBe(true);
       expect(file.sha256).toMatch(/^[0-9a-f]{64}$/);
       expect(file.ukuran).toMatch(/^\d+,\d MB$/);
     }
-    expect(new Set(UNDUHAN.map((item) => item.berkas?.sha256)).size).toBe(UNDUHAN.length);
+    const tersedia = UNDUHAN.filter((item) => item.status === 'tersedia');
+    expect(tersedia.length).toBeGreaterThan(0);
+    const shas = tersedia.map((item) => item.berkas?.sha256);
+    expect(new Set(shas).size).toBe(shas.length);
     expect(SIDIK_SERTIFIKAT_APK).toMatch(/^[0-9a-f]{64}$/);
   });
 
-  it('points the participant packages to the published zevrigo-regtest release', () => {
-    expect(PAKET_TAG).toBe('peserta-demo-zevrigo');
-    expect(NODE_TAG).toBe('zevrigo-regtest-gui');
+  it('marks the participant packages as not yet released on the new regtest repo', () => {
     expect(PAKET_PESERTA.map((item) => item.id)).toEqual(['paket-linux', 'paket-windows']);
-    const akhiran = { Linux: '-linux-x86_64.tar.gz', Windows: '-windows-x64.zip' } as const;
     for (const item of PAKET_PESERTA) {
+      expect(item.catatan.length).toBeGreaterThan(0);
+      expect(['tersedia', 'segera']).toContain(item.status);
+      if (item.status === 'segera') {
+        expect(item.berkas, item.id).toBeUndefined();
+        continue;
+      }
       const file = item.berkas;
-      expect(file.nama).toBe(`${PAKET_TAG}${akhiran[item.platform]}`);
-      expect(file.url).toBe(`${DEMO_RELEASES_URL}/download/${PAKET_TAG}/${file.nama}`);
-      expect(file.halamanRilis).toBe(`${DEMO_RELEASES_URL}/tag/${PAKET_TAG}`);
+      expect(file, item.id).toBeDefined();
+      if (!file) continue;
       expect(file.sha256).toMatch(/^[0-9a-f]{64}$/);
       expect(file.ukuran).toMatch(/^\d+,\d MB$/);
-      expect(item.periksa).toContain(file.nama);
-      expect(item.mulai.join(' ')).toContain('peserta-demo-zevrigo');
-      expect(item.catatan.length).toBeGreaterThan(0);
     }
-    const semua = [...UNDUHAN.map((item) => item.berkas?.sha256), ...PAKET_PESERTA.map((item) => item.berkas.sha256)];
-    expect(new Set(semua).size).toBe(semua.length);
   });
 
-  it('matches the app versions in the repos', () => {
+  it('matches the Explorer app version against its repo, when the repo is checked out alongside the blog', () => {
     const versions: [string, string[]][] = [
-      ['Wallet', ['zevrigo-wallet', 'src-tauri', 'tauri.conf.json']],
-      ['Explorer', ['zevrigo-explorer', 'app', 'src-tauri', 'tauri.conf.json']],
-      // 'Node' DIHAPUS dari daftar ini 30 Nov 2026 (Q225/Q227): zevrigo-regtest/app/ terhapus total (dipindah ke
-      // repo zevrigo-node-desktop + zevrigo-node-vps-remote), jadi existsSync di bawah akan diam-diam skip
-      // SELAMANYA, bukan sementara -- itu bug tersembunyi (uji terlihat hijau padahal tidak memeriksa apa pun).
-      // Entri UNDUHAN Node sengaja tetap menunjuk rilis ARSIP lama (keputusan pencipta 30 Nov 20.38) sampai rilis
-      // sungguhan baru ada di kedua repo baru -- lalu baris ini ditulis ulang sebagai dua entri terpisah (versi
-      // independen sekarang): Node Desktop -> zevrigo-node-desktop, Node Android -> zevrigo-node-vps-remote.
+      // Hanya Explorer yang punya rilis "tersedia" sekarang (3 Des 2026); Wallet dan Node masih "segera" jadi
+      // tanpa versi untuk dibandingkan. Path menunjuk struktur folder sejak pemisahan repo per jaringan 1-2 Des
+      // 2026 (zevrigo_lab/regtest/<repo>-regtest/...), BUKAN folder lama 'zevrigo-explorer' langsung di zevrigo_lab
+      // (itulah sebabnya versi ini diam-diam skip selamanya sebelum revisi ini -- diperbaiki di sini).
+      ['Explorer', ['regtest', 'zevrigo-explorer-regtest', 'app', 'src-tauri', 'tauri.conf.json']],
     ];
     for (const [aplikasi, parts] of versions) {
       const conf = path.join(process.cwd(), '..', ...parts);
       if (!fs.existsSync(conf)) continue;
       const version = JSON.parse(fs.readFileSync(conf, 'utf8')).version;
-      for (const item of UNDUHAN.filter((entry) => entry.aplikasi === aplikasi)) {
+      for (const item of UNDUHAN.filter((entry) => entry.aplikasi === aplikasi && entry.status === 'tersedia')) {
         expect(item.versi, item.id).toBe(version);
       }
     }

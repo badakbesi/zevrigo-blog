@@ -9,7 +9,7 @@ Faucet demo membagikan ZVRG tanpa nilai untuk mencoba wallet dan node, tanpa per
 ## Langkah
 
 1. Buka wallet Anda, pilih menu **Terima**, lalu salin alamat atau tunjukkan kode QR-nya. Alamat regtest selalu diawali `rzvrg1q`.
-2. Buka [halaman faucet](https://demo-explorer.zevrigo.online/faucet/), tempel alamat itu, lalu tekan **Kirim koin**.
+2. Buka [halaman faucet](https://zevrigo-regtest-explorer.zevrigo.online/faucet/), tempel alamat itu, lalu tekan **Kirim koin**.
 3. Tunggu sekitar 2 menit sampai transaksinya masuk blok (waktu blok target 120 detik). Saldo di wallet bertambah 100 ZVRG.
 
 ## Batas faucet

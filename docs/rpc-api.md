@@ -14,7 +14,7 @@ Node Zevrigo menyediakan JSON-RPC 2.0 lewat HTTP `POST /`. RPC **bukan bagian da
 | Alamat bawaan | `127.0.0.1`, hanya lokal (node tidak menerima sambungan RPC dari luar) |
 | Port bawaan | regtest 28801 · testnet 18801 · mainnet 8801 |
 | Ukuran request maksimum | 1 MiB |
-| Autentikasi | Regtest: tanpa autentikasi (hanya lokal). Testnet/mainnet publik: lewat gerbang RPC resmi (`demo-gerbang-rpc.zevrigo.online` untuk demo), bukan langsung ke node |
+| Autentikasi | Regtest: tanpa autentikasi (hanya lokal). Testnet/mainnet publik: lewat gerbang RPC resmi (`zevrigo-regtest-gerbang-rpc.zevrigo.online` untuk demo), bukan langsung ke node |
 
 Gerbang RPC demo publik menerima `https://` lewat Cloudflare; node sendiri tetap HTTP tanpa TLS di `127.0.0.1`.
 
@@ -41,7 +41,7 @@ Gerbang RPC demo publik menerima `https://` lewat Cloudflare; node sendiri tetap
 ### Contoh: memeriksa saldo sebuah alamat
 
 ```bash
-curl -s https://demo-gerbang-rpc.zevrigo.online \
+curl -s https://zevrigo-regtest-gerbang-rpc.zevrigo.online \
   -H 'Content-Type: application/json' \
   -d '{"jsonrpc":"2.0","id":1,"method":"scan_utxos","params":{"payloads":["<payload-hex-64-karakter>"]}}'
 ```
@@ -51,7 +51,7 @@ curl -s https://demo-gerbang-rpc.zevrigo.online \
 ### Contoh: melihat info chain
 
 ```bash
-curl -s https://demo-gerbang-rpc.zevrigo.online \
+curl -s https://zevrigo-regtest-gerbang-rpc.zevrigo.online \
   -H 'Content-Type: application/json' \
   -d '{"jsonrpc":"2.0","id":1,"method":"get_chain_info","params":{}}'
 ```

@@ -12,7 +12,7 @@ The Zevrigo node provides JSON-RPC 2.0 over HTTP `POST /`. RPC is **not part of 
 | Default address | `127.0.0.1`, local only (the node accepts no RPC connections from outside) |
 | Default port | regtest 28801 · testnet 18801 · mainnet 8801 |
 | Maximum request size | 1 MiB |
-| Authentication | Regtest: none (local only). Public testnet/mainnet: via the official RPC gateway (`demo-gerbang-rpc.zevrigo.online` for the demo), not directly to the node |
+| Authentication | Regtest: none (local only). Public testnet/mainnet: via the official RPC gateway (`zevrigo-regtest-gerbang-rpc.zevrigo.online` for the demo), not directly to the node |
 
 The public demo RPC gateway accepts `https://` via Cloudflare; the node itself stays plain HTTP without TLS on `127.0.0.1`.
 
@@ -39,7 +39,7 @@ The public demo RPC gateway accepts `https://` via Cloudflare; the node itself s
 ### Example: checking an address's balance
 
 ```bash
-curl -s https://demo-gerbang-rpc.zevrigo.online \
+curl -s https://zevrigo-regtest-gerbang-rpc.zevrigo.online \
   -H 'Content-Type: application/json' \
   -d '{"jsonrpc":"2.0","id":1,"method":"scan_utxos","params":{"payloads":["<payload-hex-64-chars>"]}}'
 ```
@@ -49,7 +49,7 @@ curl -s https://demo-gerbang-rpc.zevrigo.online \
 ### Example: viewing chain info
 
 ```bash
-curl -s https://demo-gerbang-rpc.zevrigo.online \
+curl -s https://zevrigo-regtest-gerbang-rpc.zevrigo.online \
   -H 'Content-Type: application/json' \
   -d '{"jsonrpc":"2.0","id":1,"method":"get_chain_info","params":{}}'
 ```

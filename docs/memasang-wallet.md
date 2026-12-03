@@ -34,4 +34,4 @@ Kalau angka yang keluar tidak sama persis dengan yang tercantum di halaman Unduh
 
 24 kata itu adalah satu-satunya cadangan wallet Anda — siapa pun yang memegangnya bisa memakai koin Anda. Password hanya mengunci frasa di perangkat ini dan tidak bisa memulihkan wallet tanpa 24 kata itu.
 
-Wallet 0.3 langsung memakai jaringan **Regtest** lewat gerbang demo bawaan `demo-gerbang-rpc.zevrigo.online`. Lanjut ke [Mendapatkan Koin Demo](/docs/mendapatkan-koin-demo/).
+Wallet 0.3 langsung memakai jaringan **Regtest** lewat gerbang demo bawaan `zevrigo-regtest-gerbang-rpc.zevrigo.online`. Lanjut ke [Mendapatkan Koin Demo](/docs/mendapatkan-koin-demo/).

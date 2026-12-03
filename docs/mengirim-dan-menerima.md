@@ -18,7 +18,7 @@ Biaya bawaan 1 quanta per byte, sekitar 190 quanta untuk transaksi biasa — san
 
 ## Melihat riwayat
 
-Transaksi masuk blok dalam sekitar 2 menit dan muncul di menu **Riwayat**. Tombol **Explorer** pada setiap entri membuka transaksi itu langsung di [explorer resmi](https://demo-explorer.zevrigo.online).
+Transaksi masuk blok dalam sekitar 2 menit dan muncul di menu **Riwayat**. Tombol **Explorer** pada setiap entri membuka transaksi itu langsung di [explorer resmi](https://zevrigo-regtest-explorer.zevrigo.online).
 
 ## Kunci aplikasi
 

@@ -12,7 +12,7 @@ urutan: 7
 
 ## Data yang dilihat gerbang demo
 
-Untuk menampilkan saldo dan mengirim koin, wallet menghubungi satu node — bawaan adalah gerbang demo publik `demo-gerbang-rpc.zevrigo.online`, dijalankan di belakang Cloudflare. Gerbang itu bisa melihat:
+Untuk menampilkan saldo dan mengirim koin, wallet menghubungi satu node — bawaan adalah gerbang demo publik `zevrigo-regtest-gerbang-rpc.zevrigo.online`, dijalankan di belakang Cloudflare. Gerbang itu bisa melihat:
 
 - alamat mana yang dicek wallet Anda;
 - alamat IP Anda, lewat Cloudflare.

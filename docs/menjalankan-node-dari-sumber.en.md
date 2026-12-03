@@ -67,9 +67,9 @@ The core code (consensus, P2P, RPC) lives in [zevrigo](https://github.com/badakb
 
 | Repo | Contents |
 |---|---|
-| [zevrigo-wallet](https://github.com/badakbesi/zevrigo-wallet) | Desktop wallet for Windows and Android |
-| [zevrigo-explorer](https://github.com/badakbesi/zevrigo-explorer) | Explorer: indexer, JSON API, web interface |
+| [zevrigo-wallet-regtest](https://github.com/badakbesi/zevrigo-wallet-regtest) | Desktop wallet for Windows and Android |
+| [zevrigo-explorer-regtest](https://github.com/badakbesi/zevrigo-explorer-regtest) | Explorer: indexer, JSON API, web interface |
 | [zevrigo-regtest](https://github.com/badakbesi/zevrigo-regtest) | Demo network services, Docker packages |
-| [zevrigo-node-desktop](https://github.com/badakbesi/zevrigo-node-desktop) | Zevrigo Node for Windows and Linux (node and miner on your own computer) |
-| [zevrigo-node-vps-remote](https://github.com/badakbesi/zevrigo-node-vps-remote) | Zevrigo Node for Android (control a node on your own VPS over SSH) |
+| [zevrigo-node-desktop-regtest](https://github.com/badakbesi/zevrigo-node-desktop-regtest) | Zevrigo Node for Windows and Linux (node and miner on your own computer) |
+| [zevrigo-node-vps-remote-regtest](https://github.com/badakbesi/zevrigo-node-vps-remote-regtest) | Zevrigo Node for Android (control a node on your own VPS over SSH) |
 | [zevrigo-blog](https://github.com/badakbesi/zevrigo-blog) | Official blog and this documentation |
