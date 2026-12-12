@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     template: '%s · Blog Zevrigo',
   },
   description:
-    'Blog resmi Zevrigo (ZVRG): kabar pengembangan, panduan jaringan demo, protokol Proof-of-Work, dan tokenomik.',
+    'Blog resmi Zevrigo (ZVRG): kabar pengembangan per jaringan (regtest, testnet, mainnet), dokumentasi, protokol Proof-of-Work, dan tokenomik.',
   referrer: 'no-referrer',
   openGraph: {
     siteName: 'Blog Zevrigo',

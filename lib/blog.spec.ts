@@ -2,7 +2,18 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { isSafeHref, parseInline, parseMarkdown, plainText, slugify } from './markdown';
-import { CATEGORIES, formatDate, loadPosts, parseFrontMatter, parsePost, parsePostEn, postText, splitFeatured } from './posts';
+import { CATEGORIES_DOCS, loadDocs } from './docs';
+import {
+  CATEGORIES,
+  NETWORKS,
+  formatDate,
+  loadPosts,
+  parseFrontMatter,
+  parsePost,
+  parsePostEn,
+  postText,
+  splitFeatured,
+} from './posts';
 import { PAKET_PESERTA, SIDIK_SERTIFIKAT_APK, UNDUHAN } from './unduhan';
 
 const POST = `---
@@ -10,6 +21,7 @@ judul: Contoh: judul dengan titik dua
 ringkasan: Ringkasan contoh.
 tanggal: 2026-11-15
 kategori: Panduan
+jaringan: regtest
 penulis: Badak Besi
 ---
 Paragraf pertama
@@ -103,6 +115,7 @@ describe('posts', () => {
       slug: 'contoh-artikel',
       date: '2026-11-15',
       category: 'Panduan',
+      network: 'regtest',
       author: 'Badak Besi',
       cover: null,
       featured: false,
@@ -120,6 +133,8 @@ describe('posts', () => {
       ['Bukan-Slug', POST],
       ['a', 'tanpa front matter'],
       ['a', POST.replace('kategori: Panduan', 'kategori: Lain')],
+      ['a', POST.replace('jaringan: regtest', 'jaringan: mainet')],
+      ['a', POST.replace('jaringan: regtest\n', '')],
       ['a', POST.replace('tanggal: 2026-11-15', 'tanggal: 15-11-2026')],
       ['a', POST.replace('penulis: Badak Besi\n', '')],
       ['a', POST.replace('penulis: Badak Besi', 'penulis: Badak Besi\nharga: 1')],
@@ -151,40 +166,58 @@ describe('posts', () => {
   });
 
   it('loads the published articles', () => {
+    // Susun ulang 12 Des 2026: 9 artikel regtest November dihapus (keputusan pencipta), satu artikel umum baru.
     const posts = loadPosts();
-    expect(posts.length).toBe(9);
-    expect(new Set(posts.map((post) => post.slug)).size).toBe(posts.length);
-    expect(posts.filter((post) => post.featured).map((post) => post.slug)).toEqual([
-      'jaringan-demo-dimulai-ulang-28-november',
-    ]);
-    expect(splitFeatured(posts).featured?.slug).toBe('jaringan-demo-dimulai-ulang-28-november');
+    expect(posts.map((post) => post.slug)).toEqual(['tiga-jaringan-zevrigo']);
+    expect(posts.filter((post) => post.featured).map((post) => post.slug)).toEqual(['tiga-jaringan-zevrigo']);
+    expect(splitFeatured(posts).featured?.slug).toBe('tiga-jaringan-zevrigo');
+    const docSlugs = loadDocs().map((doc) => doc.slug);
+    const pages = ['/', '/unduh/', '/unduh/regtest/', '/unduh/testnet/', '/unduh/mainet/', '/docs/'];
     for (const post of posts) {
       expect(CATEGORIES).toContain(post.category);
+      expect(NETWORKS).toContain(post.network);
       expect(post.author).toBe('Badak Besi');
       if (post.cover) {
         expect(fs.existsSync(path.join(process.cwd(), 'public', post.cover))).toBe(true);
       }
-      for (const block of post.id.blocks) {
-        const inline =
-          block.kind === 'paragraph' || block.kind === 'quote'
-            ? [block.inline]
-            : block.kind === 'list'
-              ? block.items
-              : block.kind === 'table'
-                ? [...block.header, ...block.rows.flat()]
-                : [];
-        for (const items of inline) {
-          for (const item of items) {
-            if (item.kind === 'link' && item.href.startsWith('/artikel/')) {
-              const target = item.href.replace(/^\/artikel\//, '').replace(/\/$/, '');
-              expect(posts.map((other) => other.slug)).toContain(target);
-            } else if (item.kind === 'link' && item.href.startsWith('/')) {
-              expect(['/', '/unduh/']).toContain(item.href);
+      for (const text of [post.id, ...(post.en ? [post.en] : [])]) {
+        for (const block of text.blocks) {
+          const inline =
+            block.kind === 'paragraph' || block.kind === 'quote'
+              ? [block.inline]
+              : block.kind === 'list'
+                ? block.items
+                : block.kind === 'table'
+                  ? [...block.header, ...block.rows.flat()]
+                  : [];
+          for (const items of inline) {
+            for (const item of items) {
+              if (item.kind !== 'link' || !item.href.startsWith('/')) continue;
+              if (item.href.startsWith('/artikel/')) {
+                const target = item.href.replace(/^\/artikel\//, '').replace(/\/$/, '');
+                expect(posts.map((other) => other.slug)).toContain(target);
+              } else if (/^\/docs\/[a-z0-9-]+\/$/.test(item.href)) {
+                expect(docSlugs).toContain(item.href.slice(6, -1));
+              } else {
+                expect(pages, `${post.slug}: ${item.href}`).toContain(item.href);
+              }
             }
           }
         }
       }
     }
+  });
+
+  it('groups the docs by network: General first, every page in a known section', () => {
+    const docs = loadDocs();
+    expect(CATEGORIES_DOCS).toEqual(['umum', 'regtest', 'testnet', 'teknis']);
+    expect(docs[0]?.slug).toBe('memulai');
+    expect(docs[0]?.category).toBe('umum');
+    for (const doc of docs) {
+      expect(CATEGORIES_DOCS).toContain(doc.category);
+    }
+    const order = docs.map((doc) => CATEGORIES_DOCS.indexOf(doc.category));
+    expect(order).toEqual([...order].sort((x, y) => x - y));
   });
 
   it('keeps articles free of investment claims', () => {

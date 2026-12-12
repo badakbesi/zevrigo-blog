@@ -1,20 +1,22 @@
 ---
 judul: Getting Started
-ringkasan: What Zevrigo is, the regtest demo network, and what you should know before trying it.
+ringkasan: What Zevrigo is, how the three networks (regtest, testnet, mainnet) differ, and what you should know before trying it.
 ---
-Zevrigo (ZVRG) is a Proof-of-Work blockchain with a UTXO model, written from scratch in Rust. This documentation is split in two: a **User Guide** for anyone who wants to try the Zevrigo apps, and **Technical Documentation** for developers or technical participants who want to understand the protocol in depth.
+Zevrigo (ZVRG) is a Proof-of-Work blockchain with a UTXO model, written from scratch in Rust. This documentation is grouped by network: **General** (this page), **Regtest**, **Testnet**, and **Technical Documentation** for developers or technical participants who want to understand the protocol in depth.
 
-## A demo network, not mainnet
+## Three separate networks
 
-Everything described here runs on the **regtest demo** network. ZVRG coins on the demo network:
+Since 1 December 2026 each Zevrigo network has its own apps, repos, and download page.
 
-- have no value and cannot be sold;
-- can disappear at any time when the network is reset or the chain is rewritten;
-- are not an investment offer of any kind.
+| Network | Purpose | Coins | Status |
+|---|---|---|---|
+| Regtest | learning and trying the apps | no value, the chain can be reset | active |
+| Testnet | testing network resilience and security before mainnet | no value, the chain can be restarted | being prepared |
+| Mainnet | the main network | none yet | not launched |
 
-Zevrigo mainnet does not exist yet. A public testnet will launch separately, once a few creator decisions (launch timing and seed location) have been made.
+Regtest and testnet coins are not an investment offer of any kind and are not carried over to mainnet. Mainnet launches only after the public testnet runs stably and passes a series of tests; the date is announced on this blog.
 
-## What you can try now
+## What you can try now (regtest)
 
 1. **Install the wallet** and get demo coins from the faucet — see [Installing the Wallet](/docs/memasang-wallet/).
 2. **Run your own node**, either with the app that has a UI (Zevrigo Node) or from the terminal — see [Running Your Own Node](/docs/menjalankan-node-sendiri/).

@@ -1,7 +1,7 @@
 ---
 judul: Memasang Wallet
 ringkasan: Unduh Zevrigo Wallet untuk Windows, Linux, atau Android, periksa sidik berkasnya, lalu buat wallet baru.
-kategori: panduan
+kategori: regtest
 urutan: 2
 ---
 Zevrigo Wallet tersedia untuk Windows, Linux (AppImage), dan Android, semuanya dari [halaman Unduh](/unduh/) di blog ini, dengan berkas yang sama disimpan di GitHub Releases proyek.

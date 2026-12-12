@@ -4,7 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, ChevronDown, Globe, Moon, Sun } from 'lucide-react';
 import { JARINGAN } from '@/lib/jaringan';
-import { formatDate, postText, type Post } from '@/lib/postMeta';
+import { NETWORKS, formatDate, postText, type Network, type Post } from '@/lib/postMeta';
 import { useSite } from './providers';
 
 export const REPO_URL = 'https://github.com/badakbesi/zevrigo';
@@ -156,7 +156,7 @@ export function SiteFooter() {
         <div className="space-y-2 md:text-right">
           <p>{t.footer.noTrack}</p>
           <p className="space-x-4">
-            <Link href="/unduh/regtest/" className="hover:text-[#0F766E] dark:hover:text-[#2DD4BF] transition-colors">
+            <Link href="/unduh/" className="hover:text-[#0F766E] dark:hover:text-[#2DD4BF] transition-colors">
               {t.footer.downloadWallet}
             </Link>
             <ExternalLink href={REPO_URL}>{t.footer.sourceCode}</ExternalLink>
@@ -167,12 +167,31 @@ export function SiteFooter() {
   );
 }
 
-/** Baris kecil: kategori · tanggal · menit baca (kategori & menit baca mengikuti bahasa aktif). */
+/** Warna label jaringan: sama dengan warna merek per jaringan (testnet merah, mainnet emas; merek/README.md). */
+const NETWORK_CLASS: Record<Network, string> = {
+  umum: 'border-[#A1A1AA] text-[#52525B] dark:border-[#52525B] dark:text-[#A1A1AA]',
+  regtest: 'border-sky-600 text-sky-700 dark:border-sky-500 dark:text-sky-400',
+  testnet: 'border-rose-600 text-rose-700 dark:border-rose-500 dark:text-rose-400',
+  mainnet: 'border-amber-600 text-amber-700 dark:border-amber-500 dark:text-amber-400',
+};
+
+/** Label kecil jaringan yang dibahas artikel. */
+export function NetworkBadge({ network }: { network: Network }) {
+  const { t } = useSite();
+  return (
+    <span className={`border px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wide ${NETWORK_CLASS[network]}`}>
+      {t.postNetwork[network]}
+    </span>
+  );
+}
+
+/** Baris kecil: jaringan · kategori · tanggal · menit baca (kategori & menit baca mengikuti bahasa aktif). */
 export function Kicker({ post }: { post: Post }) {
   const { lang, t } = useSite();
   const text = postText(post, lang);
   return (
     <div className={`flex flex-wrap items-center gap-2 text-xs ${MUTED}`}>
+      <NetworkBadge network={post.network} />
       <span className="font-semibold text-[#0F766E] dark:text-[#2DD4BF]">{t.category[post.category]}</span>
       <span aria-hidden="true">·</span>
       <time dateTime={post.date}>{formatDate(post.date)}</time>
@@ -301,5 +320,46 @@ export function PostList({ posts }: { posts: Post[] }) {
         <PostCard key={post.slug} post={post} />
       ))}
     </section>
+  );
+}
+
+type Filter = 'semua' | Network;
+const FILTERS: readonly Filter[] = ['semua', ...NETWORKS];
+
+/** Beranda (susun ulang 12 Des 2026): tombol saring per jaringan, artikel unggulan (hanya di "Semua"), lalu daftar
+ * artikel lain. Tanpa saringan: sama dengan tampilan lama (unggulan + daftar). */
+export function PostBrowser({ posts }: { posts: Post[] }) {
+  const { t } = useSite();
+  const [filter, setFilter] = React.useState<Filter>('semua');
+  const shown = filter === 'semua' ? posts : posts.filter((post) => post.network === filter);
+  const featured = filter === 'semua' ? (shown.find((post) => post.featured) ?? shown[0] ?? null) : null;
+  const rest = shown.filter((post) => post !== featured);
+  return (
+    <div className="space-y-8">
+      <div role="group" aria-label={t.home.filterLabel} className="flex flex-wrap gap-2 text-xs">
+        {FILTERS.map((key) => {
+          const active = filter === key;
+          const count = key === 'semua' ? posts.length : posts.filter((post) => post.network === key).length;
+          return (
+            <button
+              key={key}
+              type="button"
+              aria-pressed={active}
+              onClick={() => setFilter(key)}
+              className={`border px-3 py-1.5 font-medium transition-colors cursor-pointer ${
+                active
+                  ? 'border-[#0F766E] bg-[#0F766E] text-white dark:border-[#2DD4BF] dark:bg-[#2DD4BF] dark:text-[#09090B]'
+                  : `${BORDER} ${MUTED} hover:text-[#0F766E] dark:hover:text-[#2DD4BF]`
+              }`}
+            >
+              {key === 'semua' ? t.home.filterAll : t.postNetwork[key]} ({count})
+            </button>
+          );
+        })}
+      </div>
+      {shown.length === 0 && <p className={`text-sm ${MUTED}`}>{t.home.empty}</p>}
+      {featured && <FeaturedPost post={featured} />}
+      {rest.length > 0 && <PostList posts={rest} />}
+    </div>
   );
 }

@@ -1,12 +1,13 @@
 /**
  * Dokumentasi (Q220): bagian /docs/ terpisah dari blog artikel, terstruktur seperti dokumentasi developer
- * (sidebar dengan kategori, bukan linear seperti artikel). Dua kategori: "panduan" (Panduan Pengguna, untuk siapa
- * saja yang memakai aplikasi Zevrigo) dan "teknis" (Dokumentasi Teknis, untuk developer/peserta teknis: arsitektur,
- * RPC, format data). Setiap halaman dua bahasa sejak awal (Post.id/Post.en, pola sama dengan artikel blog Q219),
+ * (sidebar dengan kategori, bukan linear seperti artikel). Sejak 12 Des 2026 empat kategori per jaringan, lihat
+ * CATEGORIES_DOCS. Setiap halaman dua bahasa sejak awal (Post.id/Post.en, pola sama dengan artikel blog Q219),
  * dengan "urutan" eksplisit di front matter (bukan tanggal - urutan dokumentasi tidak kronologis).
  */
 
-export const CATEGORIES_DOCS = ['panduan', 'teknis'] as const;
+/** Susun ulang 12 Des 2026: dikelompokkan per jaringan. `umum` = berlaku untuk semua jaringan, `regtest`/`testnet` =
+ * panduan pemakaian jaringan itu, `teknis` = protokol dan developer. Urutan array = urutan di sidebar. */
+export const CATEGORIES_DOCS = ['umum', 'regtest', 'testnet', 'teknis'] as const;
 export type CategoryDocs = (typeof CATEGORIES_DOCS)[number];
 
 /** Isi satu halaman dokumentasi dalam satu bahasa. */

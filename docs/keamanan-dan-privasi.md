@@ -1,7 +1,7 @@
 ---
 judul: Keamanan dan Privasi
 ringkasan: Data yang dikirim aplikasi Zevrigo, siapa yang bisa melihatnya, dan cara mematikan gerbang demo bawaan.
-kategori: panduan
+kategori: regtest
 urutan: 7
 ---
 ## Aturan dasar

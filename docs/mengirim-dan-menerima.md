@@ -1,7 +1,7 @@
 ---
 judul: Mengirim dan Menerima
 ringkasan: Cara kerja menerima dengan kode QR, mengirim dengan pratinjau biaya, dan kirim semua saldo.
-kategori: panduan
+kategori: regtest
 urutan: 4
 ---
 ## Menerima

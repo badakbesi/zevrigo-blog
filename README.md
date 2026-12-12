@@ -14,6 +14,7 @@ judul: Judul artikel
 ringkasan: Satu atau dua kalimat untuk kartu dan mesin pencari.
 tanggal: 2026-11-15
 kategori: Pengumuman
+jaringan: umum
 penulis: Badak Besi
 sampul: /sampul/kisi-batu.jpg
 ---
@@ -23,7 +24,8 @@ Isi artikel. Didukung: ## dan ### judul, paragraf, daftar - dan 1., blok kode be
 
 Halaman `/unduh/` membaca `lib/unduhan.ts`: tautan ke GitHub Releases dan sidik SHA-256 (isi `sha256` dari `SHA256SUMS.txt` rilis yang sudah terbit).
 
-`kategori`: Pengumuman, Panduan, Protokol, atau Tokenomik. `sampul` opsional (berkas di `public/sampul/`). `unggulan: ya`
+`kategori`: Pengumuman, Panduan, Protokol, atau Tokenomik. `jaringan` (wajib): `umum`, `regtest`, `testnet`, atau `mainnet`
+(label di kartu dan saringan beranda). Dokumentasi `docs/<slug>.md`: `kategori` `umum`, `regtest`, `testnet`, atau `teknis`. `sampul` opsional (berkas di `public/sampul/`). `unggulan: ya`
 menaruh artikel di atas halaman depan. Tulis hanya fakta yang bisa diperiksa; uji menolak frasa klaim investasi.
 
 ## Perintah

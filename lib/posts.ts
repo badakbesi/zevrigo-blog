@@ -5,7 +5,8 @@
  * atau penyimpanan di server.
  *
  * Front matter di antara dua baris `---`, satu `kunci: nilai` per baris:
- * - Berkas `.md` (Indonesia, wajib): `judul`, `ringkasan`, `tanggal` (YYYY-MM-DD), `kategori`, `penulis`, opsional
+ * - Berkas `.md` (Indonesia, wajib): `judul`, `ringkasan`, `tanggal` (YYYY-MM-DD), `kategori`, `jaringan` (`umum`,
+ *   `regtest`, `testnet`, atau `mainnet`), `penulis`, opsional
  *   `sampul` (`/sampul/<nama>.jpg`) dan `unggulan` (`ya`).
  * - Berkas `.en.md` (English, opsional): hanya `judul`, `ringkasan` (versi English). `tanggal`/`kategori`/`penulis`/
  *   `sampul`/`unggulan` TIDAK ditulis ulang di sana - itu data bersama, hanya ada di berkas `.md` Indonesia. Kalau
@@ -19,13 +20,23 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { type Block, parseMarkdown, plainText } from './markdown';
-import { CATEGORIES, DATE, formatDate, postText, type Category, type Post, type PostText } from './postMeta';
+import {
+  CATEGORIES,
+  DATE,
+  NETWORKS,
+  formatDate,
+  postText,
+  type Category,
+  type Network,
+  type Post,
+  type PostText,
+} from './postMeta';
 
-export { CATEGORIES, formatDate, postText, type Category, type Post, type PostText };
+export { CATEGORIES, NETWORKS, formatDate, postText, type Category, type Network, type Post, type PostText };
 
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const COVER = /^\/sampul\/[a-z0-9]+(-[a-z0-9]+)*\.jpg$/;
-const SHARED_KEYS = ['judul', 'ringkasan', 'tanggal', 'kategori', 'penulis', 'sampul', 'unggulan'];
+const SHARED_KEYS = ['judul', 'ringkasan', 'tanggal', 'kategori', 'jaringan', 'penulis', 'sampul', 'unggulan'];
 const EN_KEYS = ['judul', 'ringkasan'];
 
 /** Front matter `---` ... `---` di awal berkas dan badan sesudahnya. */
@@ -73,6 +84,10 @@ export function parsePost(slug: string, source: string): Post {
   if (!(CATEGORIES as readonly string[]).includes(category)) {
     throw new Error(`${slug}: kategori tidak dikenal: ${category}`);
   }
+  const network = need('jaringan');
+  if (!(NETWORKS as readonly string[]).includes(network)) {
+    throw new Error(`${slug}: jaringan tidak dikenal: ${network}`);
+  }
   const date = need('tanggal');
   formatDate(date);
   const cover = meta.sampul ?? null;
@@ -86,6 +101,7 @@ export function parsePost(slug: string, source: string): Post {
     slug,
     date,
     category: category as Category,
+    network: network as Network,
     author: need('penulis'),
     cover,
     featured,

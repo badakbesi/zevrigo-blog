@@ -5,7 +5,8 @@
  * zevrigo-wallet/src/lib/i18n.ts: kamus id/en berbagi satu tipe Dict (diperiksa TypeScript agar kunci selalu sama).
  */
 
-import type { Category } from './postMeta';
+import type { CategoryDocs } from './docsMeta';
+import type { Category, Network } from './postMeta';
 
 export type Lang = 'id' | 'en';
 export type Theme = 'light' | 'dark';
@@ -46,6 +47,12 @@ const id = {
     Protokol: 'Protokol',
     Tokenomik: 'Tokenomik',
   } as Record<Category, string>,
+  postNetwork: {
+    umum: 'Umum',
+    regtest: 'Regtest',
+    testnet: 'Testnet',
+    mainnet: 'Mainnet',
+  } as Record<Network, string>,
   kicker: {
     readingTime: (n: number) => `${n} menit baca`,
   },
@@ -59,21 +66,35 @@ const id = {
     allArticles: 'Semua artikel',
   },
   docs: {
-    categoryPanduan: 'Panduan Pengguna',
-    categoryTeknis: 'Dokumentasi Teknis',
+    category: {
+      umum: 'Umum',
+      regtest: 'Regtest (jaringan demo)',
+      testnet: 'Testnet',
+      teknis: 'Dokumentasi Teknis',
+    } as Record<CategoryDocs, string>,
+    categoryDesc: {
+      umum: 'Mulai di sini: apa itu Zevrigo dan bedanya tiga jaringan.',
+      regtest: 'Memakai wallet, koin demo, node, dan explorer di jaringan demo regtest.',
+      testnet: 'Panduan testnet publik.',
+      teknis: 'Arsitektur, tokenomik, format data, RPC, dan membangun dari kode sumber.',
+    } as Record<CategoryDocs, string>,
+    comingSoon: 'Segera: halaman ditambahkan saat testnet publik dibuka.',
     onThisPage: 'Di halaman ini',
     editOnGithub: 'Sunting di GitHub',
     prevPage: 'Sebelumnya',
     nextPage: 'Berikutnya',
     openSidebar: 'Buka daftar isi',
     indexTitle: 'Dokumentasi Zevrigo',
-    indexIntro: 'Pilih halaman di sebelah kiri untuk mulai membaca.',
+    indexIntro: 'Dokumentasi dikelompokkan per jaringan. Baru pertama kali? Mulai dari bagian Umum.',
   },
   home: {
     title: 'Catatan pengembangan Zevrigo',
     subtitle:
       'Zevrigo (ZVRG) adalah blockchain Proof-of-Work dengan model UTXO yang ditulis dalam Rust. Di sini kami menulis apa yang sudah berjalan, apa yang sedang diuji, dan angka yang bisa Anda periksa sendiri di chain.',
     otherArticles: 'Artikel lain',
+    filterLabel: 'Saring artikel menurut jaringan',
+    filterAll: 'Semua',
+    empty: 'Belum ada artikel untuk jaringan ini.',
   },
   notFound: {
     code: 'HTTP 404',
@@ -121,9 +142,9 @@ const id = {
     paketCheckNote: 'Angka yang keluar harus sama persis. Kalau berbeda, hapus berkasnya.',
     startTitle: 'Mulai',
     firstTimePre: 'Baru pertama kali? Ikuti ',
-    firstTimeGuideLink: 'panduan mencoba wallet dan faucet',
-    firstTimeMid: '. Isi rilis ini ada di ',
-    firstTimeArticleLink: 'artikel rilis wallet dan explorer',
+    firstTimeGuideLink: 'panduan memasang wallet',
+    firstTimeMid: ', lalu ',
+    firstTimeArticleLink: 'mendapatkan koin demo',
     firstTimePost: '.',
   },
   network: {
@@ -181,6 +202,12 @@ const en: Dict = {
     Protokol: 'Protocol',
     Tokenomik: 'Tokenomics',
   } as Record<Category, string>,
+  postNetwork: {
+    umum: 'General',
+    regtest: 'Regtest',
+    testnet: 'Testnet',
+    mainnet: 'Mainnet',
+  } as Record<Network, string>,
   kicker: {
     readingTime: (n: number) => (n === 1 ? '1 min read' : `${n} min read`),
   },
@@ -194,21 +221,35 @@ const en: Dict = {
     allArticles: 'All articles',
   },
   docs: {
-    categoryPanduan: 'User Guide',
-    categoryTeknis: 'Technical Documentation',
+    category: {
+      umum: 'General',
+      regtest: 'Regtest (demo network)',
+      testnet: 'Testnet',
+      teknis: 'Technical Documentation',
+    } as Record<CategoryDocs, string>,
+    categoryDesc: {
+      umum: 'Start here: what Zevrigo is and how the three networks differ.',
+      regtest: 'Using the wallet, demo coins, a node, and the explorer on the regtest demo network.',
+      testnet: 'Guides for the public testnet.',
+      teknis: 'Architecture, tokenomics, data formats, RPC, and building from source.',
+    } as Record<CategoryDocs, string>,
+    comingSoon: 'Coming soon: pages are added when the public testnet opens.',
     onThisPage: 'On this page',
     editOnGithub: 'Edit on GitHub',
     prevPage: 'Previous',
     nextPage: 'Next',
     openSidebar: 'Open table of contents',
     indexTitle: 'Zevrigo Documentation',
-    indexIntro: 'Choose a page on the left to start reading.',
+    indexIntro: 'The documentation is grouped by network. New here? Start with the General section.',
   },
   home: {
     title: 'Zevrigo development notes',
     subtitle:
       'Zevrigo (ZVRG) is a Proof-of-Work blockchain with a UTXO model, written in Rust. Here we write about what is already working, what is being tested, and numbers you can check yourself on the chain.',
     otherArticles: 'Other articles',
+    filterLabel: 'Filter articles by network',
+    filterAll: 'All',
+    empty: 'No articles for this network yet.',
   },
   notFound: {
     code: 'HTTP 404',
@@ -256,9 +297,9 @@ const en: Dict = {
     paketCheckNote: 'The number must match exactly. If it differs, delete the file.',
     startTitle: 'Get started',
     firstTimePre: 'First time here? Follow the ',
-    firstTimeGuideLink: 'guide to trying the wallet and faucet',
-    firstTimeMid: '. Details of this release are in the ',
-    firstTimeArticleLink: 'wallet and explorer release article',
+    firstTimeGuideLink: 'guide to installing the wallet',
+    firstTimeMid: ', then ',
+    firstTimeArticleLink: 'get demo coins',
     firstTimePost: '.',
   },
   network: {

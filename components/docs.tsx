@@ -1,7 +1,7 @@
 'use client';
 
-/** Sidebar dan badan halaman dokumentasi (Q220): daftar isi dengan kategori (Panduan Pengguna, Dokumentasi
- * Teknis), ditata seperti dokumentasi developer (Laravel/Next.js docs) - bukan linear seperti artikel blog.
+/** Sidebar dan badan halaman dokumentasi (Q220; dikelompokkan per jaringan sejak 12 Des 2026: Umum, Regtest,
+ * Testnet, Dokumentasi Teknis), ditata seperti dokumentasi developer (Laravel/Next.js docs) - bukan linear seperti artikel blog.
  * Nama halaman di sidebar mengikuti bahasa aktif (fallback ke Indonesia bila English belum ada, sama seperti
  * artikel). Repo sumber: https://github.com/badakbesi/zevrigo-blog/tree/main/docs. */
 
@@ -17,7 +17,7 @@ const BORDER = 'border-[#E4E4E7] dark:border-[#27272A]';
 const MUTED = 'text-[#52525B] dark:text-[#A1A1AA]';
 
 function categoryLabel(category: CategoryDocs, t: ReturnType<typeof useSite>['t']): string {
-  return category === 'panduan' ? t.docs.categoryPanduan : t.docs.categoryTeknis;
+  return t.docs.category[category];
 }
 
 function SidebarLinks({ docs, onNavigate }: { docs: Doc[]; onNavigate?: () => void }) {
@@ -138,13 +138,40 @@ export function DocBody({ doc, docs }: { doc: Doc; docs: Doc[] }) {
   );
 }
 
-/** Halaman indeks /docs/: pesan singkat, sidebar tetap menampilkan seluruh daftar isi di sampingnya. */
-export function DocsIndexBody() {
-  const { t } = useSite();
+/** Halaman indeks /docs/: semua bagian berurutan (Umum, Regtest, Testnet, Teknis) dengan keterangan dan daftar
+ * halamannya; bagian tanpa halaman (testnet sebelum dibuka) ditandai Segera. */
+export function DocsIndexBody({ docs }: { docs: Doc[] }) {
+  const { lang, t } = useSite();
   return (
     <div>
       <h1 className="font-serif text-3xl md:text-[40px] font-semibold leading-tight tracking-tight">{t.docs.indexTitle}</h1>
       <p className={`mt-4 text-lg leading-relaxed ${MUTED}`}>{t.docs.indexIntro}</p>
+      <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+        {groupDocs(docs).map(({ category, items }) => (
+          <section key={category} className={`border ${BORDER} p-5`}>
+            <h2 className="text-xs font-semibold uppercase tracking-wide text-[#0F766E] dark:text-[#2DD4BF]">
+              {categoryLabel(category, t)}
+            </h2>
+            <p className={`mt-2 text-sm leading-relaxed ${MUTED}`}>{t.docs.categoryDesc[category]}</p>
+            {items.length === 0 ? (
+              <p className={`mt-4 text-sm italic ${MUTED}`}>{t.docs.comingSoon}</p>
+            ) : (
+              <ol className="mt-4 space-y-1.5 text-sm list-decimal list-inside">
+                {items.map((doc) => (
+                  <li key={doc.slug}>
+                    <Link
+                      href={`/docs/${doc.slug}/`}
+                      className="font-medium hover:text-[#0F766E] dark:hover:text-[#2DD4BF] hover:underline underline-offset-4"
+                    >
+                      {docText(doc, lang).title}
+                    </Link>
+                  </li>
+                ))}
+              </ol>
+            )}
+          </section>
+        ))}
+      </div>
     </div>
   );
 }

@@ -1,7 +1,7 @@
 ---
 judul: Mendapatkan Koin Demo
 ringkasan: Minta koin ZVRG demo dari faucet, termasuk batas permintaan dan cara faucet diisi ulang.
-kategori: panduan
+kategori: regtest
 urutan: 3
 ---
 Faucet demo membagikan ZVRG tanpa nilai untuk mencoba wallet dan node, tanpa perlu menambang sendiri.

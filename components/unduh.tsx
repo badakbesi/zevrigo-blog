@@ -279,11 +279,11 @@ export function DownloadBody({ withTabs = false }: { withTabs?: boolean } = {}) 
       </div>
       <p className={`text-sm leading-relaxed ${MUTED}`}>
         {t.unduh.firstTimePre}
-        <Link href="/artikel/panduan-wallet-dan-faucet/" className={LINK}>
+        <Link href="/docs/memasang-wallet/" className={LINK}>
           {t.unduh.firstTimeGuideLink}
         </Link>
         {t.unduh.firstTimeMid}
-        <Link href="/artikel/rilis-wallet-dan-explorer/" className={LINK}>
+        <Link href="/docs/mendapatkan-koin-demo/" className={LINK}>
           {t.unduh.firstTimeArticleLink}
         </Link>
         {t.unduh.firstTimePost}

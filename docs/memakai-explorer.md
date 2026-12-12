@@ -1,7 +1,7 @@
 ---
 judul: Memakai Explorer
 ringkasan: Melihat blok, transaksi, dan pasokan koin lewat explorer web atau aplikasi explorer.
-kategori: panduan
+kategori: regtest
 urutan: 6
 ---
 [Explorer resmi](https://zevrigo-regtest-explorer.zevrigo.online) menampilkan data sistem jaringan demo: blok, ringkasan transaksi, dan pasokan koin. Explorer **tidak** menampilkan saldo atau alamat milik orang lain secara individual — hanya data agregat sistem.

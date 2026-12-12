@@ -1,7 +1,7 @@
 ---
 judul: Menjalankan Node Sendiri
 ringkasan: Dua cara menjalankan node dan penambang sendiri tanpa bergantung pada gerbang demo bawaan.
-kategori: panduan
+kategori: regtest
 urutan: 5
 ---
 Menjalankan node sendiri membuat wallet Anda tidak bergantung pada gerbang RPC demo bawaan, dan bisa ikut menambang. Ada dua cara, tergantung preferensi Anda.

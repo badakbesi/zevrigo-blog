@@ -12,6 +12,11 @@
 export const CATEGORIES = ['Pengumuman', 'Panduan', 'Protokol', 'Tokenomik'] as const;
 export type Category = (typeof CATEGORIES)[number];
 
+/** Jaringan yang dibahas artikel (front matter `jaringan`, wajib; susun ulang blog 12 Des 2026): `umum` untuk hal yang
+ * berlaku di semua jaringan, atau satu jaringan. Ditampilkan sebagai label di kartu artikel dan dipakai filter beranda. */
+export const NETWORKS = ['umum', 'regtest', 'testnet', 'mainnet'] as const;
+export type Network = (typeof NETWORKS)[number];
+
 /** Isi artikel dalam satu bahasa: judul, ringkasan, badan, dan menit baca (dihitung dari badan bahasa itu sendiri). */
 export type PostText = {
   title: string;
@@ -24,6 +29,7 @@ export type Post = {
   slug: string;
   date: string;
   category: Category;
+  network: Network;
   author: string;
   cover: string | null;
   featured: boolean;

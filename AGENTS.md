@@ -18,7 +18,8 @@ berlaku di sini.** Bila aturan di file ini dan di repo inti bertentangan, ikuti 
 ## Git
 - Conventional Commits. Jangan `git push`, jangan force, jangan mengubah riwayat, remote, identitas, atau `git config`.
   Push dilakukan pencipta (DEC-32). Jangan memakai GitHub CLI atau akun online tanpa izin tertulis.
-- Status sekarang: **belum repo git** (keputusan git menunggu pencipta).
+- Repo git `badakbesi/zevrigo-blog`, cabang `main`. Push ke `main` = terbit di `zevrigo.online` (Cloudflare Pages): pratinjau
+  di PC dulu, push hanya oleh pencipta.
 
 ## Perintah
 ```bash
@@ -26,6 +27,8 @@ make blog-check   # npm ci, typecheck, vitest (uji artikel), next build ke out/
 ```
 
 ## Khusus repo ini
+- Setiap artikel wajib `jaringan` (`umum`, `regtest`, `testnet`, `mainnet`); dokumentasi dikelompokkan per jaringan
+  (`kategori`: `umum`, `regtest`, `testnet`, `teknis`). Mainnet gladi (privat) TIDAK pernah ditulis di blog.
 - Isi artikel hanya dari fakta repo. Uji `lib/blog.spec.ts` menolak frasa klaim investasi dan penulis rekaan. Penulis: Badak Besi.
 - Halaman `/unduh/` (`lib/unduhan.ts`): berkas di GitHub Releases, `sha256` dari rilis yang terbit.
 - `scripts/headers.mjs` menulis `out/_headers` (kebijakan keamanan konten per halaman); jangan menulis `_headers` manual.
