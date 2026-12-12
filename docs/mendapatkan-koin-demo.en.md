@@ -26,4 +26,4 @@ The demo faucet hands out regtest ZVRG with no value so you can try the wallet a
 
 The faucet does not hold the whole Faucet pocket at once: that pocket stays in the treasury wallet, and the faucet is topped up from there in steps.
 
-Once you have coins, continue to [Sending and Receiving](/docs/mengirim-dan-menerima/).
+Once you have coins, you can view the transaction in the [regtest explorer](/docs/memakai-explorer/).

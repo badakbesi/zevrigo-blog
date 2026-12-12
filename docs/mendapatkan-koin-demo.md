@@ -28,4 +28,4 @@ Faucet demo membagikan ZVRG regtest tanpa nilai untuk mencoba wallet dan node, t
 
 Faucet tidak memegang seluruh kantong Faucet sekaligus: kantong itu tetap di wallet treasury, dan faucet diisi bertahap dari sana.
 
-Sesudah mendapat koin, lanjut ke [Mengirim dan Menerima](/docs/mengirim-dan-menerima/).
+Sesudah mendapat koin, Anda bisa melihat transaksinya di [explorer regtest](/docs/memakai-explorer/).
