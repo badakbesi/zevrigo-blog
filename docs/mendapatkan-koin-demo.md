@@ -1,10 +1,12 @@
 ---
 judul: Mendapatkan Koin Demo
-ringkasan: Minta koin ZVRG demo dari faucet, termasuk batas permintaan dan cara faucet diisi ulang.
+ringkasan: Minta koin ZVRG demo regtest dari faucet: keadaan faucet, langkah, dan batas permintaan.
 kategori: regtest
 urutan: 3
 ---
-Faucet demo membagikan ZVRG tanpa nilai untuk mencoba wallet dan node, tanpa perlu menambang sendiri.
+Faucet demo membagikan ZVRG regtest tanpa nilai untuk mencoba wallet dan node, tanpa perlu menambang sendiri.
+
+> **Keadaan 12 Desember 2026: faucet hidup, tetapi saldonya sedang kosong** dan menunggu diisi ulang. Selama kosong, permintaan koin belum bisa dipenuhi. Halaman faucet menampilkan saldo dan sisa jatah hari ini secara langsung.
 
 ## Langkah
 
@@ -20,10 +22,10 @@ Faucet demo membagikan ZVRG tanpa nilai untuk mencoba wallet dan node, tanpa per
 | Per alamat | 1 kali setiap 24 jam |
 | Per pengunjung | 5 kali setiap 24 jam |
 | Seluruh pengunjung bersama | 100 permintaan per hari |
-| Isi ulang | 00.00 UTC (07.00 WIB) |
+| Isi ulang jatah harian | 00.00 UTC (07.00 WIB) |
 
 ## Dari mana faucet diisi
 
-Faucet tidak memegang seluruh kantong Faucet sekaligus — kantong itu tetap di wallet treasury dan faucet diisi bertahap. Pembagian delapan kantong genesis (termasuk kantong Faucet) tercatat di artikel pengumuman tiap kali jaringan dimulai ulang dari genesis; lihat artikel terbaru di [halaman utama blog](/).
+Faucet tidak memegang seluruh kantong Faucet sekaligus: kantong itu tetap di wallet treasury, dan faucet diisi bertahap dari sana.
 
-Sesudah mendapat koin, lanjut ke [Mengirim & Menerima](/docs/mengirim-dan-menerima/).
+Sesudah mendapat koin, lanjut ke [Mengirim dan Menerima](/docs/mengirim-dan-menerima/).

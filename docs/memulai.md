@@ -8,7 +8,7 @@ Zevrigo (ZVRG) adalah blockchain Proof-of-Work dengan model UTXO, ditulis dari n
 
 ## Tiga jaringan terpisah
 
-Sejak 1 Desember 2026 setiap jaringan Zevrigo punya aplikasi, repo, dan halaman unduh sendiri.
+Sejak 1 Desember 2026 setiap jaringan Zevrigo punya aplikasi dan repo sendiri. Berkas aplikasi hanya dirilis di GitHub Releases repo masing-masing.
 
 | Jaringan | Untuk apa | Koin | Keadaan |
 |---|---|---|---|
@@ -16,13 +16,18 @@ Sejak 1 Desember 2026 setiap jaringan Zevrigo punya aplikasi, repo, dan halaman 
 | Testnet | menguji ketahanan dan keamanan jaringan sebelum mainnet | tidak bernilai, chain bisa dimulai ulang | sedang disiapkan |
 | Mainnet | jaringan utama | belum ada | belum diluncurkan |
 
-Koin regtest dan testnet bukan penawaran investasi apa pun dan tidak dipindahkan ke mainnet. Mainnet baru diluncurkan sesudah testnet publik berjalan stabil dan lolos serangkaian uji; tanggalnya diumumkan di blog ini.
+Koin regtest dan testnet bukan penawaran investasi apa pun dan tidak dipindahkan ke mainnet. Mainnet baru diluncurkan sesudah testnet publik berjalan stabil dan lolos serangkaian uji; lihat [Mainnet](/docs/mainnet/).
 
 ## Apa yang bisa Anda coba sekarang (regtest)
 
-1. **Memasang wallet** dan mendapatkan koin demo dari faucet — lihat [Memasang Wallet](/docs/memasang-wallet/).
-2. **Menjalankan node sendiri**, baik dengan aplikasi bertampilan (Zevrigo Node) atau lewat terminal — lihat [Menjalankan Node Sendiri](/docs/menjalankan-node-sendiri/).
-3. **Melihat jaringan** lewat [explorer web atau aplikasi](/docs/memakai-explorer/).
+| Yang bisa dicoba | Keadaan 12 Desember 2026 | Halaman |
+|---|---|---|
+| Melihat jaringan lewat explorer web atau aplikasi Explorer | tersedia | [Memakai Explorer](/docs/memakai-explorer/) |
+| Memasang wallet | aplikasi wallet regtest belum dirilis | [Memasang Wallet](/docs/memasang-wallet/) |
+| Mendapatkan koin demo | faucet hidup, saldonya sedang kosong | [Mendapatkan Koin Demo](/docs/mendapatkan-koin-demo/) |
+| Menjalankan node sendiri | Zevrigo Node dan paket peserta belum dirilis; bisa dibangun dari kode sumber | [Menjalankan Node Sendiri](/docs/menjalankan-node-sendiri/) |
+
+Bagian Testnet diisi saat testnet publik dibuka.
 
 ## Sumber resmi
 

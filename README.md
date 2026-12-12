@@ -22,7 +22,8 @@ Isi artikel. Didukung: ## dan ### judul, paragraf, daftar - dan 1., blok kode be
 `kode`, **tebal**, dan [tautan](https://...).
 ```
 
-Halaman `/unduh/` membaca `lib/unduhan.ts`: tautan ke GitHub Releases dan sidik SHA-256 (isi `sha256` dari `SHA256SUMS.txt` rilis yang sudah terbit).
+Halaman unduh dihapus 12 Des 2026. Dokumentasi (`docs/`) menautkan GitHub Releases tiap aplikasi dan menuliskan sidik
+SHA-256 dari `SHA256SUMS.txt` rilis yang sudah terbit.
 
 `kategori`: Pengumuman, Panduan, Protokol, atau Tokenomik. `jaringan` (wajib): `umum`, `regtest`, `testnet`, atau `mainnet`
 (label di kartu dan saringan beranda). Dokumentasi `docs/<slug>.md`: `kategori` `umum`, `regtest`, `testnet`, atau `teknis`. `sampul` opsional (berkas di `public/sampul/`). `unggulan: ya`

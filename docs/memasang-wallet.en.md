@@ -1,35 +1,35 @@
 ---
 judul: Installing the Wallet
-ringkasan: Download Zevrigo Wallet for Windows, Linux, or Android, verify its fingerprint, then create a new wallet.
+ringkasan: Zevrigo Wallet for the regtest network: release status, how to check the file fingerprint, and creating a new wallet.
 ---
-Zevrigo Wallet is available for Windows, Linux (AppImage), and Android, all from the [Download page](/unduh/) on this blog, with the same files also stored in the project's GitHub Releases.
+> **Status on 12 December 2026: the Zevrigo Wallet app for regtest has not been released yet** since the project was split per network (1 December 2026). The release will appear on [GitHub Releases zevrigo-wallet-regtest](https://github.com/badakbesi/zevrigo-wallet-regtest/releases). The steps below apply once that release is published.
 
-## 1. Download and verify the file fingerprint
+## 1. Download and check the file fingerprint
 
-Every file has a SHA-256 fingerprint listed on the Download page and on the GitHub release page. **Always verify this fingerprint before installing.**
+Download only from the GitHub release page above. Every release includes `SHA256SUMS.txt`. **Always check the file fingerprint before installing.**
 
 ```powershell
-Get-FileHash .\zevrigo-wallet-0.3.2-x64-setup.exe -Algorithm SHA256
+Get-FileHash .\<file-name>-x64-setup.exe -Algorithm SHA256
 ```
 
 ```bash
-sha256sum zevrigo-wallet-0.3.2-x86_64.AppImage
+sha256sum <file-name>-x86_64.AppImage
 ```
 
-If the number that comes out doesn't match exactly what's listed on the Download page, delete the file and do not install it.
+If the number does not match the line in `SHA256SUMS.txt` exactly, delete the file and do not install it.
 
 ## 2. Install
 
-- **Windows**: the installer isn't code-signed yet, so SmartScreen shows a warning. Choose **More info**, then **Run anyway** — only after the SHA-256 matches.
+- **Windows**: the installer is not code-signed yet, so SmartScreen shows a warning. Choose **More info**, then **Run anyway**, only after the SHA-256 fingerprint matches.
 - **Linux**: the AppImage runs directly without installing (`chmod +x`, then run it). It needs FUSE 2 (`libfuse2` on Ubuntu 22.04, `libfuse2t64` on Ubuntu 24.04 and newer), or add `--appimage-extract-and-run`.
-- **Android**: the APK is signed with Zevrigo's official release key. Android asks for permission to install from this source once. **Do not install a Zevrigo APK from any other source.**
+- **Android**: regtest APKs are signed with the regtest release key, certificate fingerprint `44dc10a5991293f34f6621f8948430b915cdf2d23241568f9fc61fb68fc94767`. **Do not install Zevrigo APKs from any other source.**
 
 ## 3. Create a new wallet
 
 1. Choose **New wallet**, then **Create recovery phrase**.
-2. Write the 24 words that appear on paper, in order. Do not photograph the screen or save them in a chat or digital note.
-3. Re-enter a few of the requested words to confirm, then set a password at least 8 characters long.
+2. Write the 24 words that appear on paper, in order. Do not take a screenshot or store them in a chat or digital note.
+3. Re-enter the words you are asked for to confirm, then create a password of at least 8 characters.
 
-Those 24 words are your wallet's only backup — whoever holds them can spend your coins. The password only locks the phrase on this device and cannot restore the wallet without those 24 words.
+Those 24 words are the only backup of your wallet: anyone who holds them can spend your coins. The password only locks the phrase on this device and cannot recover the wallet without the 24 words.
 
-Wallet 0.3 uses the **Regtest** network directly, via the built-in demo gateway `zevrigo-regtest-gerbang-rpc.zevrigo.online`. Continue to [Getting Demo Coins](/docs/mendapatkan-koin-demo/).
+The regtest wallet uses the built-in demo gateway `zevrigo-regtest-gerbang-rpc.zevrigo.online`. Regtest addresses always start with `rzvrg1q`. Continue to [Getting Demo Coins](/docs/mendapatkan-koin-demo/).

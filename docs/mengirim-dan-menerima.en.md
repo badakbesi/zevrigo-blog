@@ -2,6 +2,8 @@
 judul: Sending and Receiving
 ringkasan: How receiving with a QR code works, sending with a fee preview, and sending the full balance.
 ---
+> **Status on 12 December 2026:** this page describes the regtest Zevrigo Wallet app, which has not been released yet (see [Installing the Wallet](/docs/memasang-wallet/)).
+
 ## Receiving
 
 The **Receive** menu shows your wallet address as text and as a QR code, plus a `zevrigo:` payment URI that can be pasted directly into the sender's Send screen.

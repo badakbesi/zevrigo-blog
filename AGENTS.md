@@ -30,7 +30,8 @@ make blog-check   # npm ci, typecheck, vitest (uji artikel), next build ke out/
 - Setiap artikel wajib `jaringan` (`umum`, `regtest`, `testnet`, `mainnet`); dokumentasi dikelompokkan per jaringan
   (`kategori`: `umum`, `regtest`, `testnet`, `teknis`). Mainnet gladi (privat) TIDAK pernah ditulis di blog.
 - Isi artikel hanya dari fakta repo. Uji `lib/blog.spec.ts` menolak frasa klaim investasi dan penulis rekaan. Penulis: Badak Besi.
-- Halaman `/unduh/` (`lib/unduhan.ts`): berkas di GitHub Releases, `sha256` dari rilis yang terbit.
+- Halaman unduh DIHAPUS (pencipta 12 Des 2026). Berkas aplikasi hanya di GitHub Releases repo tiap aplikasi; dokumentasi
+  menautkan halaman Releases dan menuliskan sidik SHA-256 dari `SHA256SUMS.txt` rilis yang sudah terbit, dengan status nyata.
 - `scripts/headers.mjs` menulis `out/_headers` (kebijakan keamanan konten per halaman); jangan menulis `_headers` manual.
 - Paket npm sama persis dengan antarmuka web explorer (package-lock identik kecuali nama dan versi).
 

@@ -14,7 +14,6 @@ import {
   postText,
   splitFeatured,
 } from './posts';
-import { PAKET_PESERTA, SIDIK_SERTIFIKAT_APK, UNDUHAN } from './unduhan';
 
 const POST = `---
 judul: Contoh: judul dengan titik dua
@@ -172,7 +171,7 @@ describe('posts', () => {
     expect(posts.filter((post) => post.featured).map((post) => post.slug)).toEqual(['tiga-jaringan-zevrigo']);
     expect(splitFeatured(posts).featured?.slug).toBe('tiga-jaringan-zevrigo');
     const docSlugs = loadDocs().map((doc) => doc.slug);
-    const pages = ['/', '/unduh/', '/unduh/regtest/', '/unduh/testnet/', '/unduh/mainet/', '/docs/'];
+    const pages = ['/', '/docs/'];
     for (const post of posts) {
       expect(CATEGORIES).toContain(post.category);
       expect(NETWORKS).toContain(post.network);
@@ -210,6 +209,16 @@ describe('posts', () => {
 
   it('groups the docs by network: General first, every page in a known section', () => {
     const docs = loadDocs();
+    const slugs = docs.map((doc) => doc.slug);
+    // Halaman unduh dihapus 12 Des 2026: tidak ada tautan /unduh/ di dokumentasi, dan mainnet punya halaman Umum sendiri.
+    expect(slugs.slice(0, 2)).toEqual(['memulai', 'mainnet']);
+    for (const doc of docs) {
+      for (const text of [doc.id, ...(doc.en ? [doc.en] : [])]) {
+        const body = JSON.stringify(text.blocks);
+        expect(body.includes('/unduh/'), `${doc.slug}: /unduh/`).toBe(false);
+        expect(body.toLowerCase().includes('gladi'), `${doc.slug}: gladi`).toBe(false);
+      }
+    }
     expect(CATEGORIES_DOCS).toEqual(['umum', 'regtest', 'testnet', 'teknis']);
     expect(docs[0]?.slug).toBe('memulai');
     expect(docs[0]?.category).toBe('umum');
@@ -239,84 +248,6 @@ describe('posts', () => {
       const text = `${post.id.title} ${post.id.summary} ${plainText(post.id.blocks)} ${en ? `${en.title} ${en.summary} ${plainText(en.blocks)}` : ''}`.toLowerCase();
       for (const word of forbidden) {
         expect(text.includes(word), `${post.slug}: ${word}`).toBe(false);
-      }
-    }
-  });
-});
-
-describe('unduhan', () => {
-  it('only "tersedia" entries point to a real published GitHub release; "segera" entries carry no file', () => {
-    expect(UNDUHAN.map((item) => item.id)).toEqual([
-      'wallet-windows',
-      'wallet-linux',
-      'wallet-android',
-      'explorer-windows',
-      'explorer-linux',
-      'explorer-android',
-      'node-windows',
-      'node-linux',
-      'node-android',
-    ]);
-    const akhiran = { Windows: '-x64-setup.exe', Linux: '-x86_64.AppImage', Android: '-android.apk' } as const;
-    for (const item of UNDUHAN) {
-      expect(['tersedia', 'segera']).toContain(item.status);
-      expect(item.rilisUrl).toMatch(/^https:\/\/github\.com\/badakbesi\/zevrigo-[\w-]+\/releases$/);
-      expect(item.catatan.length).toBeGreaterThan(0);
-      if (item.status === 'segera') {
-        expect(item.berkas, item.id).toBeUndefined();
-        continue;
-      }
-      // status === 'tersedia': versi, tag e berkas wajib ada dan konsisten satu sama lain.
-      expect(item.versi, item.id).toMatch(/^\d+\.\d+\.\d+$/);
-      expect(item.tag, item.id).toBeTruthy();
-      const file = item.berkas;
-      expect(file, item.id).toBeDefined();
-      if (!file) continue;
-      expect(file.url).toBe(`${item.rilisUrl}/download/${item.tag}/${file.nama}`);
-      expect(file.halamanRilis).toBe(`${item.rilisUrl}/tag/${item.tag}`);
-      expect(file.nama).toContain(item.versi!);
-      expect(file.nama.endsWith(akhiran[item.platform])).toBe(true);
-      expect(file.sha256).toMatch(/^[0-9a-f]{64}$/);
-      expect(file.ukuran).toMatch(/^\d+,\d MB$/);
-    }
-    const tersedia = UNDUHAN.filter((item) => item.status === 'tersedia');
-    expect(tersedia.length).toBeGreaterThan(0);
-    const shas = tersedia.map((item) => item.berkas?.sha256);
-    expect(new Set(shas).size).toBe(shas.length);
-    expect(SIDIK_SERTIFIKAT_APK).toMatch(/^[0-9a-f]{64}$/);
-  });
-
-  it('marks the participant packages as not yet released on the new regtest repo', () => {
-    expect(PAKET_PESERTA.map((item) => item.id)).toEqual(['paket-linux', 'paket-windows']);
-    for (const item of PAKET_PESERTA) {
-      expect(item.catatan.length).toBeGreaterThan(0);
-      expect(['tersedia', 'segera']).toContain(item.status);
-      if (item.status === 'segera') {
-        expect(item.berkas, item.id).toBeUndefined();
-        continue;
-      }
-      const file = item.berkas;
-      expect(file, item.id).toBeDefined();
-      if (!file) continue;
-      expect(file.sha256).toMatch(/^[0-9a-f]{64}$/);
-      expect(file.ukuran).toMatch(/^\d+,\d MB$/);
-    }
-  });
-
-  it('matches the Explorer app version against its repo, when the repo is checked out alongside the blog', () => {
-    const versions: [string, string[]][] = [
-      // Hanya Explorer yang punya rilis "tersedia" sekarang (3 Des 2026); Wallet dan Node masih "segera" jadi
-      // tanpa versi untuk dibandingkan. Path menunjuk struktur folder sejak pemisahan repo per jaringan 1-2 Des
-      // 2026 (zevrigo_lab/regtest/<repo>-regtest/...), BUKAN folder lama 'zevrigo-explorer' langsung di zevrigo_lab
-      // (itulah sebabnya versi ini diam-diam skip selamanya sebelum revisi ini -- diperbaiki di sini).
-      ['Explorer', ['regtest', 'zevrigo-explorer-regtest', 'app', 'src-tauri', 'tauri.conf.json']],
-    ];
-    for (const [aplikasi, parts] of versions) {
-      const conf = path.join(process.cwd(), '..', ...parts);
-      if (!fs.existsSync(conf)) continue;
-      const version = JSON.parse(fs.readFileSync(conf, 'utf8')).version;
-      for (const item of UNDUHAN.filter((entry) => entry.aplikasi === aplikasi && entry.status === 'tersedia')) {
-        expect(item.versi, item.id).toBe(version);
       }
     }
   });

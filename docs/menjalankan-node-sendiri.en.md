@@ -1,39 +1,34 @@
 ---
 judul: Running Your Own Node
-ringkasan: Two ways to run your own node and miner without depending on the built-in demo gateway.
+ringkasan: How to run your own regtest node and miner without relying on the built-in demo gateway, and their release status.
 ---
-Running your own node makes your wallet independent of the built-in demo RPC gateway, and lets you help mine. There are two ways, depending on your preference.
+Running your own node keeps your wallet independent of the built-in demo RPC gateway, and lets you mine.
 
-## Option A — Zevrigo Node (app with a UI)
+## Release status (12 December 2026)
 
-An app with buttons: **Start node**, watch the **Synced** status, paste your wallet address, then **Start mining** one block every 1, 2, or 5 minutes. Available for Windows (installer) and Linux (AppImage) on the [Download page](/unduh/).
+| Way | Status | Releases |
+|---|---|---|
+| Zevrigo Node (Windows/Linux app) | not released yet | [zevrigo-node-desktop-regtest](https://github.com/badakbesi/zevrigo-node-desktop-regtest/releases) |
+| Zevrigo Node Android (VPS control) | not released yet | [zevrigo-node-vps-remote-regtest](https://github.com/badakbesi/zevrigo-node-vps-remote-regtest/releases) |
+| Participant package (terminal) | not released yet | [zevrigo-regtest](https://github.com/badakbesi/zevrigo-regtest/releases) |
+| From source code | available now | [Running a Node from Source](/docs/menjalankan-node-dari-sumber/) |
 
-The Android version works differently: the app installs and controls a node on **your own VPS** over SSH (not on the phone), so the node keeps running even when your phone is off. VPS requirements: Linux x86_64, Ubuntu 22.04 or newer (or Debian 12 and up), root/sudo access, at least 1 vCPU and 1 GB RAM.
+Until the apps and package above are released, building from source is the only way.
 
-## Option B — Participant package (terminal, no UI)
+## Zevrigo Node (app with a UI)
 
-One archive holds the node, the miner, and the wallet CLI, with a starter script (`peserta-demo-zevrigo.sh` for Linux, `.cmd` for Windows) that automatically:
+An app with buttons: **Start node**, watch the **Synced** status, paste your wallet address, then **Start mining** one block every 1, 2, or 5 minutes.
 
-1. Starts the node, connecting to the official seed (`--seed-resmi`).
-2. Creates a new wallet if there is none yet (write down the 24 words that appear!).
-3. Mines one block every 2 minutes, with the reward sent to that wallet.
+The Android version works differently: the app installs and controls a node on **your own VPS** over SSH (not on the phone), so the node keeps running even when the phone is off. VPS requirements: Linux x86_64, Ubuntu 22.04 or newer (or Debian 12 and up), root/sudo access, at least 1 vCPU and 1 GB RAM.
 
-Well suited to WSL, since it's pure command line with no graphical display needed. Download it from the [Download page](/unduh/), under the participant package section.
+## Participant package (terminal, no UI)
 
-```bash
-tar xzf peserta-demo-zevrigo-linux-x86_64.tar.gz
-cd peserta-demo-zevrigo
-./peserta-demo-zevrigo.sh
-```
+One archive holds the node, the miner, and the wallet CLI, with a starter script that starts the node (connected to the official seed), creates a new wallet if there is none (write down the 24 words shown), then mines one block every 2 minutes with the reward sent to that wallet. Suited to WSL or headless servers.
 
-Stop with Ctrl-C; the node shuts down cleanly along with it. Data is stored in `~/.zevrigo` (Linux) or `%USERPROFILE%\.zevrigo` (Windows).
-
-## Which one to choose?
+## Which one?
 
 | Need | Choose |
 |---|---|
-| Want buttons and a UI, casual use | Zevrigo Node (app) |
-| WSL, a headless server, or you prefer the terminal | Participant package |
-| Want a node running 24/7 without keeping a computer on | Zevrigo Node Android (VPS control) |
-
-Developers who want to build and run a node directly from source can read [Running a Node from Source](/docs/menjalankan-node-dari-sumber/) in the Technical Documentation section.
+| Buttons and a UI | Zevrigo Node (app) |
+| WSL, a headless server, or you like the terminal | Participant package, or from source |
+| A node running 24 hours without your computer on | Zevrigo Node Android (VPS control) |

@@ -8,7 +8,7 @@ penulis: Badak Besi
 sampul: /sampul/kisi-batu.jpg
 unggulan: ya
 ---
-Sejak 1 Desember 2026 setiap jaringan Zevrigo punya aplikasi, repo, dan halaman unduh sendiri. Dulu satu aplikasi melayani beberapa jaringan sekaligus; sekarang Anda selalu tahu jaringan mana yang sedang dipakai.
+Sejak 1 Desember 2026 setiap jaringan Zevrigo punya aplikasi dan repo sendiri. Dulu satu aplikasi melayani beberapa jaringan sekaligus; sekarang Anda selalu tahu jaringan mana yang sedang dipakai.
 
 ## Tiga jaringan
 
@@ -28,4 +28,4 @@ Mainnet baru diluncurkan sesudah testnet publik berjalan stabil dan lolos serang
 
 Artikel lama tentang jaringan demo November sudah dihapus karena keadaannya berubah sejak pemisahan jaringan. Mulai sekarang setiap artikel diberi label jaringan (Umum, Regtest, Testnet, atau Mainnet), dan beranda bisa disaring per jaringan.
 
-Panduan pemakaian ada di bagian **Dokumentasi**, dikelompokkan per jaringan. Mulai dari [Memulai](/docs/memulai/), atau langsung ke [halaman unduh](/unduh/) untuk memilih jaringan.
+Panduan pemakaian ada di bagian **Dokumentasi**, dikelompokkan per jaringan, lengkap dengan aplikasi yang sudah dirilis dan tautan rilisnya di GitHub. Mulai dari [Memulai](/docs/memulai/).

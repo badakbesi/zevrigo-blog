@@ -4,6 +4,8 @@ ringkasan: Cara kerja menerima dengan kode QR, mengirim dengan pratinjau biaya, 
 kategori: regtest
 urutan: 4
 ---
+> **Keadaan 12 Desember 2026:** halaman ini menjelaskan aplikasi Zevrigo Wallet regtest, yang belum dirilis (lihat [Memasang Wallet](/docs/memasang-wallet/)).
+
 ## Menerima
 
 Menu **Terima** menampilkan alamat wallet Anda sebagai teks dan kode QR, plus URI pembayaran `zevrigo:` yang bisa ditempel langsung di layar Kirim pengirim.

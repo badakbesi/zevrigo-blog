@@ -6,7 +6,7 @@ Zevrigo (ZVRG) is a Proof-of-Work blockchain with a UTXO model, written from scr
 
 ## Three separate networks
 
-Since 1 December 2026 each Zevrigo network has its own apps, repos, and download page.
+Since 1 December 2026 each Zevrigo network has its own apps and repos. App files are released only on each repo's GitHub Releases.
 
 | Network | Purpose | Coins | Status |
 |---|---|---|---|
@@ -14,13 +14,18 @@ Since 1 December 2026 each Zevrigo network has its own apps, repos, and download
 | Testnet | testing network resilience and security before mainnet | no value, the chain can be restarted | being prepared |
 | Mainnet | the main network | none yet | not launched |
 
-Regtest and testnet coins are not an investment offer of any kind and are not carried over to mainnet. Mainnet launches only after the public testnet runs stably and passes a series of tests; the date is announced on this blog.
+Regtest and testnet coins are not an investment offer of any kind and are not carried over to mainnet. Mainnet launches only after the public testnet runs stably and passes a series of tests; see [Mainnet](/docs/mainnet/).
 
 ## What you can try now (regtest)
 
-1. **Install the wallet** and get demo coins from the faucet — see [Installing the Wallet](/docs/memasang-wallet/).
-2. **Run your own node**, either with the app that has a UI (Zevrigo Node) or from the terminal — see [Running Your Own Node](/docs/menjalankan-node-sendiri/).
-3. **Watch the network** via the [web or app explorer](/docs/memakai-explorer/).
+| What to try | Status on 12 December 2026 | Page |
+|---|---|---|
+| Watching the network with the web explorer or the Explorer app | available | [Using the Explorer](/docs/memakai-explorer/) |
+| Installing the wallet | the regtest wallet app has not been released yet | [Installing the Wallet](/docs/memasang-wallet/) |
+| Getting demo coins | the faucet is up, its balance is currently empty | [Getting Demo Coins](/docs/mendapatkan-koin-demo/) |
+| Running your own node | Zevrigo Node and the participant package have not been released yet; you can build from source | [Running Your Own Node](/docs/menjalankan-node-sendiri/) |
+
+The Testnet section is filled in when the public testnet opens.
 
 ## Official sources
 
