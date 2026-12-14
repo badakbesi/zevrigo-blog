@@ -14,12 +14,12 @@ Buka `https://zevrigo-regtest-explorer.zevrigo.online` langsung. Tersedia sekara
 
 Aplikasi Explorer adalah jendela ke explorer yang sama, tanpa menyimpan data sendiri, tanpa kuki, dan tanpa izin kamera. Rilis: [explorer-app-v0.1.0](https://github.com/badakbesi/zevrigo-explorer-regtest/releases/tag/explorer-app-v0.1.0) (14 Desember 2026). Berkas 0.1.0 tanggal 3 Desember 2026 sudah ditarik dan tidak berlaku; bila masih terpasang, copot dulu.
 
-| Berkas | Ukuran | SHA-256 |
-|---|---|---|
-| `zevrigo-explorer-regtest-0.1.0-x64-setup.exe` (Windows) | 1,9 MB | `de60670f75b45245a4340c1f9991c0255de6f88de730bade6953d0958713d8bb` |
-| `zevrigo-explorer-regtest-0.1.0-android.apk` (Android) | 17,6 MB | `4e9f0efbbc81d4dc8ba7e40fe8ca8f9273277faff7016e8679bdebca286adc2f` |
+| Berkas | Ukuran | SHA-256 | Unduh |
+|---|---|---|---|
+| `zevrigo-explorer-regtest-0.1.0-x64-setup.exe` (Windows) | 1,9 MB | `de60670f75b45245a4340c1f9991c0255de6f88de730bade6953d0958713d8bb` | [Unduh .exe](https://github.com/badakbesi/zevrigo-explorer-regtest/releases/download/explorer-app-v0.1.0/zevrigo-explorer-regtest-0.1.0-x64-setup.exe) |
+| `zevrigo-explorer-regtest-0.1.0-android.apk` (Android) | 17,6 MB | `4e9f0efbbc81d4dc8ba7e40fe8ca8f9273277faff7016e8679bdebca286adc2f` | [Unduh .apk](https://github.com/badakbesi/zevrigo-explorer-regtest/releases/download/explorer-app-v0.1.0/zevrigo-explorer-regtest-0.1.0-android.apk) |
 
-Versi Linux (AppImage) menyusul. Cocokkan sidik di atas dengan `SHA256SUMS.txt` di halaman rilis sebelum memasang. APK ditandatangani kunci rilis regtest, sidik sertifikat `44dc10a5991293f34f6621f8948430b915cdf2d23241568f9fc61fb68fc94767`. Installer Windows belum ditandatangani kode; cara memeriksa dan memasang sama dengan [Memasang Wallet](/docs/memasang-wallet/).
+Versi Linux (AppImage) menyusul. Cocokkan sidik di atas dengan [SHA256SUMS.txt](https://github.com/badakbesi/zevrigo-explorer-regtest/releases/download/explorer-app-v0.1.0/SHA256SUMS.txt) rilis ini sebelum memasang. APK ditandatangani kunci rilis regtest, sidik sertifikat `44dc10a5991293f34f6621f8948430b915cdf2d23241568f9fc61fb68fc94767`. Installer Windows belum ditandatangani kode; cara memeriksa dan memasang sama dengan [Memasang Wallet](/docs/memasang-wallet/).
 
 ## Memeriksa data secara langsung
 

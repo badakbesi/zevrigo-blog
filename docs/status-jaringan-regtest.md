@@ -37,8 +37,8 @@ Alamat lama berawalan `demo-` sudah dimatikan.
 
 | Aplikasi | Keadaan | Rilis |
 |---|---|---|
-| Zevrigo Wallet Regtest 0.1.0 (Windows, Android) | dirilis 14 Desember 2026 | [wallet-v0.1.0](https://github.com/badakbesi/zevrigo-wallet-regtest/releases/tag/wallet-v0.1.0) |
-| Zevrigo Explorer Regtest 0.1.0 (Windows, Android) | dirilis 14 Desember 2026 | [explorer-app-v0.1.0](https://github.com/badakbesi/zevrigo-explorer-regtest/releases/tag/explorer-app-v0.1.0) |
+| Zevrigo Wallet Regtest 0.1.0 (Windows, Android) | dirilis 14 Desember 2026 | [wallet-v0.1.0](https://github.com/badakbesi/zevrigo-wallet-regtest/releases/tag/wallet-v0.1.0); unduh [Windows](https://github.com/badakbesi/zevrigo-wallet-regtest/releases/download/wallet-v0.1.0/zevrigo-wallet-regtest-0.1.0-x64-setup.exe), [Android](https://github.com/badakbesi/zevrigo-wallet-regtest/releases/download/wallet-v0.1.0/zevrigo-wallet-regtest-0.1.0-android.apk) |
+| Zevrigo Explorer Regtest 0.1.0 (Windows, Android) | dirilis 14 Desember 2026 | [explorer-app-v0.1.0](https://github.com/badakbesi/zevrigo-explorer-regtest/releases/tag/explorer-app-v0.1.0); unduh [Windows](https://github.com/badakbesi/zevrigo-explorer-regtest/releases/download/explorer-app-v0.1.0/zevrigo-explorer-regtest-0.1.0-x64-setup.exe), [Android](https://github.com/badakbesi/zevrigo-explorer-regtest/releases/download/explorer-app-v0.1.0/zevrigo-explorer-regtest-0.1.0-android.apk) |
 | Zevrigo Node Regtest (Windows, Linux) | belum dirilis, sedang diuji | [zevrigo-node-desktop-regtest](https://github.com/badakbesi/zevrigo-node-desktop-regtest/releases) |
 | Zevrigo Node VPS Regtest (Android) | belum dirilis, sedang diuji | [zevrigo-node-vps-remote-regtest](https://github.com/badakbesi/zevrigo-node-vps-remote-regtest/releases) |
 | Paket peserta dan paket VPS | belum dirilis, sedang diuji | [zevrigo-node-regtest](https://github.com/badakbesi/zevrigo-node-regtest/releases) |

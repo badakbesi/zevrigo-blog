@@ -12,12 +12,12 @@ Open `https://zevrigo-regtest-explorer.zevrigo.online` directly. Available now.
 
 The Explorer app is a window into the same explorer, storing no data of its own, with no cookies and no camera permission. Release: [explorer-app-v0.1.0](https://github.com/badakbesi/zevrigo-explorer-regtest/releases/tag/explorer-app-v0.1.0) (14 December 2026). The 0.1.0 files from 3 December 2026 have been withdrawn and are no longer valid; if still installed, uninstall them first.
 
-| File | Size | SHA-256 |
-|---|---|---|
-| `zevrigo-explorer-regtest-0.1.0-x64-setup.exe` (Windows) | 1.9 MB | `de60670f75b45245a4340c1f9991c0255de6f88de730bade6953d0958713d8bb` |
-| `zevrigo-explorer-regtest-0.1.0-android.apk` (Android) | 17.6 MB | `4e9f0efbbc81d4dc8ba7e40fe8ca8f9273277faff7016e8679bdebca286adc2f` |
+| File | Size | SHA-256 | Download |
+|---|---|---|---|
+| `zevrigo-explorer-regtest-0.1.0-x64-setup.exe` (Windows) | 1.9 MB | `de60670f75b45245a4340c1f9991c0255de6f88de730bade6953d0958713d8bb` | [Download .exe](https://github.com/badakbesi/zevrigo-explorer-regtest/releases/download/explorer-app-v0.1.0/zevrigo-explorer-regtest-0.1.0-x64-setup.exe) |
+| `zevrigo-explorer-regtest-0.1.0-android.apk` (Android) | 17.6 MB | `4e9f0efbbc81d4dc8ba7e40fe8ca8f9273277faff7016e8679bdebca286adc2f` | [Download .apk](https://github.com/badakbesi/zevrigo-explorer-regtest/releases/download/explorer-app-v0.1.0/zevrigo-explorer-regtest-0.1.0-android.apk) |
 
-A Linux version (AppImage) will follow. Compare the fingerprints above with `SHA256SUMS.txt` on the release page before installing. The APK is signed with the regtest release key, certificate fingerprint `44dc10a5991293f34f6621f8948430b915cdf2d23241568f9fc61fb68fc94767`. The Windows installer is not code-signed yet; checking and installing works the same as in [Installing the Wallet](/docs/memasang-wallet/).
+A Linux version (AppImage) will follow. Compare the fingerprints above with this release's [SHA256SUMS.txt](https://github.com/badakbesi/zevrigo-explorer-regtest/releases/download/explorer-app-v0.1.0/SHA256SUMS.txt) before installing. The APK is signed with the regtest release key, certificate fingerprint `44dc10a5991293f34f6621f8948430b915cdf2d23241568f9fc61fb68fc94767`. The Windows installer is not code-signed yet; checking and installing works the same as in [Installing the Wallet](/docs/memasang-wallet/).
 
 ## Checking data directly
 

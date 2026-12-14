@@ -35,8 +35,8 @@ The old addresses starting with `demo-` have been shut down.
 
 | App | Status | Release |
 |---|---|---|
-| Zevrigo Wallet Regtest 0.1.0 (Windows, Android) | released 14 December 2026 | [wallet-v0.1.0](https://github.com/badakbesi/zevrigo-wallet-regtest/releases/tag/wallet-v0.1.0) |
-| Zevrigo Explorer Regtest 0.1.0 (Windows, Android) | released 14 December 2026 | [explorer-app-v0.1.0](https://github.com/badakbesi/zevrigo-explorer-regtest/releases/tag/explorer-app-v0.1.0) |
+| Zevrigo Wallet Regtest 0.1.0 (Windows, Android) | released 14 December 2026 | [wallet-v0.1.0](https://github.com/badakbesi/zevrigo-wallet-regtest/releases/tag/wallet-v0.1.0); download [Windows](https://github.com/badakbesi/zevrigo-wallet-regtest/releases/download/wallet-v0.1.0/zevrigo-wallet-regtest-0.1.0-x64-setup.exe), [Android](https://github.com/badakbesi/zevrigo-wallet-regtest/releases/download/wallet-v0.1.0/zevrigo-wallet-regtest-0.1.0-android.apk) |
+| Zevrigo Explorer Regtest 0.1.0 (Windows, Android) | released 14 December 2026 | [explorer-app-v0.1.0](https://github.com/badakbesi/zevrigo-explorer-regtest/releases/tag/explorer-app-v0.1.0); download [Windows](https://github.com/badakbesi/zevrigo-explorer-regtest/releases/download/explorer-app-v0.1.0/zevrigo-explorer-regtest-0.1.0-x64-setup.exe), [Android](https://github.com/badakbesi/zevrigo-explorer-regtest/releases/download/explorer-app-v0.1.0/zevrigo-explorer-regtest-0.1.0-android.apk) |
 | Zevrigo Node Regtest (Windows, Linux) | not released yet, in testing | [zevrigo-node-desktop-regtest](https://github.com/badakbesi/zevrigo-node-desktop-regtest/releases) |
 | Zevrigo Node VPS Regtest (Android) | not released yet, in testing | [zevrigo-node-vps-remote-regtest](https://github.com/badakbesi/zevrigo-node-vps-remote-regtest/releases) |
 | Participant package and VPS package | not released yet, in testing | [zevrigo-node-regtest](https://github.com/badakbesi/zevrigo-node-regtest/releases) |
