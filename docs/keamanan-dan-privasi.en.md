@@ -2,11 +2,7 @@
 judul: Security and Privacy
 ringkasan: What data Zevrigo apps send, who can see it, and how to turn off the built-in demo gateway.
 ---
-## Basic rules
-
-- **The 24-word recovery phrase and password are never requested by anyone**, including the Zevrigo team. Anyone asking for them is not from the Zevrigo team.
-- The recovery phrase, password, and secret keys are **never sent** anywhere. The wallet file is locked with a password and stays only on your device.
-- The Zevrigo apps (Wallet, Explorer, Node) send no analytics, telemetry, or error reports.
+The rules that apply on every network (recovery phrase, password, download sources) are in [Basic Security Rules](/docs/aturan-keamanan/). This page explains what data the regtest services see. The Zevrigo apps (Wallet, Explorer, Node) send no analytics, telemetry, or error reports.
 
 ## What the demo gateway sees
 

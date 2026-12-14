@@ -6,7 +6,7 @@ urutan: 3
 ---
 Faucet demo membagikan ZVRG regtest tanpa nilai untuk mencoba wallet dan node, tanpa perlu menambang sendiri.
 
-> **Keadaan 12 Desember 2026: faucet hidup, tetapi saldonya sedang kosong** dan menunggu diisi ulang. Selama kosong, permintaan koin belum bisa dipenuhi. Halaman faucet menampilkan saldo dan sisa jatah hari ini secara langsung.
+> **Keadaan 14 Desember 2026: faucet aktif.** Faucet diisi 50.000 ZVRG pada 13 Desember 2026, sesudah jaringan demo dimulai ulang. Halaman faucet menampilkan saldo dan sisa jatah hari ini secara langsung.
 
 ## Langkah
 

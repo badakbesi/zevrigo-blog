@@ -1,0 +1,48 @@
+---
+judul: Regtest Network Status
+ringkasan: The current state of the regtest demo network: start date, genesis, seed address, services, and released apps.
+---
+> **Status on 14 December 2026.** The regtest demo network was restarted from block 0 on 13 December 2026. The previous chain, balances, and operator wallets were deleted. Demo coins have no value, cannot be sold, and can disappear when the network is reset.
+
+## Network identity
+
+| Item | Value |
+|---|---|
+| Started | 13 December 2026 |
+| Genesis (block 0) | `8b9eb3187250bbdfe1577ebcb668c30003213a9ee6a4424427b08e38da364dab` |
+| Genesis ceremony (block 100) | `22485e155a97a622fca06c136ff080d3b6ff797dbcc627b3c47ec8e22f40507b` |
+
+The regtest genesis is the same on every computer, so the official demo network is recognized by its official seed:
+
+```
+/dns4/zevrigo-regtest-seed-p2p.zevrigo.online/tcp/443/tls/sni/zevrigo-regtest-seed-p2p.zevrigo.online/ws/p2p/12D3KooWScr7iS3F2o8Ffd5ffpSPkXcJ4Yz11Jezgrud2aXQZXZc
+```
+
+A node built from the current core repo connects to this seed with `--seed-resmi`, without copying the address above.
+
+## Services
+
+| Service | Address | Status |
+|---|---|---|
+| Explorer | [zevrigo-regtest-explorer.zevrigo.online](https://zevrigo-regtest-explorer.zevrigo.online) | active |
+| RPC gateway for wallets | `zevrigo-regtest-gerbang-rpc.zevrigo.online` | active |
+| Faucet | [faucet page](https://zevrigo-regtest-explorer.zevrigo.online/faucet/) | active, funded with 50,000 ZVRG on 13 December 2026 |
+| P2P seed | `zevrigo-regtest-seed-p2p.zevrigo.online` | active |
+
+The old addresses starting with `demo-` have been shut down.
+
+## Apps
+
+| App | Status | Release |
+|---|---|---|
+| Zevrigo Wallet Regtest 0.1.0 (Windows, Android) | released 14 December 2026 | [wallet-v0.1.0](https://github.com/badakbesi/zevrigo-wallet-regtest/releases/tag/wallet-v0.1.0) |
+| Zevrigo Explorer Regtest 0.1.0 (Windows, Android) | released 14 December 2026 | [explorer-app-v0.1.0](https://github.com/badakbesi/zevrigo-explorer-regtest/releases/tag/explorer-app-v0.1.0) |
+| Zevrigo Node Regtest (Windows, Linux) | not released yet, in testing | [zevrigo-node-desktop-regtest](https://github.com/badakbesi/zevrigo-node-desktop-regtest/releases) |
+| Zevrigo Node VPS Regtest (Android) | not released yet, in testing | [zevrigo-node-vps-remote-regtest](https://github.com/badakbesi/zevrigo-node-vps-remote-regtest/releases) |
+| Participant package and VPS package | not released yet, in testing | [zevrigo-node-regtest](https://github.com/badakbesi/zevrigo-node-regtest/releases) |
+
+Linux (AppImage) versions of the Wallet and Explorer will follow. Regtest APKs are signed with the regtest release key, certificate fingerprint `44dc10a5991293f34f6621f8948430b915cdf2d23241568f9fc61fb68fc94767`.
+
+## Demo network risk
+
+The demo network uses very cheap regtest Proof of Work: anyone running a node and a miner can build a longer chain and rewrite its history. This is intentional so anyone can try mining without special hardware. Do not accept demo coins as payment for anything.

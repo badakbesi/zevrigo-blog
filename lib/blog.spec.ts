@@ -166,8 +166,9 @@ describe('posts', () => {
 
   it('loads the published articles', () => {
     // Susun ulang 12 Des 2026: 9 artikel regtest November dihapus (keputusan pencipta), satu artikel umum baru.
+    // 14 Des 2026 (Q306): artikel regtest dimulai ulang 13 Desember 2026.
     const posts = loadPosts();
-    expect(posts.map((post) => post.slug)).toEqual(['tiga-jaringan-zevrigo']);
+    expect(posts.map((post) => post.slug)).toEqual(['regtest-dimulai-ulang-13-desember-2026', 'tiga-jaringan-zevrigo']);
     expect(posts.filter((post) => post.featured).map((post) => post.slug)).toEqual(['tiga-jaringan-zevrigo']);
     expect(splitFeatured(posts).featured?.slug).toBe('tiga-jaringan-zevrigo');
     const docSlugs = loadDocs().map((doc) => doc.slug);

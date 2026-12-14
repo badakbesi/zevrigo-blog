@@ -1,0 +1,50 @@
+---
+judul: Status Jaringan Regtest
+ringkasan: Keadaan jaringan demo regtest sekarang: tanggal mulai, genesis, alamat seed, layanan, dan aplikasi yang sudah dirilis.
+kategori: regtest
+urutan: 1
+---
+> **Keadaan 14 Desember 2026.** Jaringan demo regtest dimulai ulang dari blok 0 pada 13 Desember 2026. Chain, saldo, dan wallet operator sebelumnya dihapus. Koin demo tidak bernilai, tidak bisa dijual, dan bisa hilang saat jaringan di-reset.
+
+## Identitas jaringan
+
+| Hal | Nilai |
+|---|---|
+| Dimulai | 13 Desember 2026 |
+| Genesis (blok 0) | `8b9eb3187250bbdfe1577ebcb668c30003213a9ee6a4424427b08e38da364dab` |
+| Upacara genesis (blok 100) | `22485e155a97a622fca06c136ff080d3b6ff797dbcc627b3c47ec8e22f40507b` |
+
+Genesis regtest sama di setiap komputer, jadi jaringan demo resmi dikenali dari seed resminya:
+
+```
+/dns4/zevrigo-regtest-seed-p2p.zevrigo.online/tcp/443/tls/sni/zevrigo-regtest-seed-p2p.zevrigo.online/ws/p2p/12D3KooWScr7iS3F2o8Ffd5ffpSPkXcJ4Yz11Jezgrud2aXQZXZc
+```
+
+Node yang dibangun dari repo inti versi sekarang tersambung ke seed ini dengan `--seed-resmi`, tanpa perlu menyalin alamat di atas.
+
+## Layanan
+
+| Layanan | Alamat | Keadaan |
+|---|---|---|
+| Explorer | [zevrigo-regtest-explorer.zevrigo.online](https://zevrigo-regtest-explorer.zevrigo.online) | aktif |
+| Gerbang RPC untuk wallet | `zevrigo-regtest-gerbang-rpc.zevrigo.online` | aktif |
+| Faucet | [halaman faucet](https://zevrigo-regtest-explorer.zevrigo.online/faucet/) | aktif, diisi 50.000 ZVRG pada 13 Desember 2026 |
+| Seed P2P | `zevrigo-regtest-seed-p2p.zevrigo.online` | aktif |
+
+Alamat lama berawalan `demo-` sudah dimatikan.
+
+## Aplikasi
+
+| Aplikasi | Keadaan | Rilis |
+|---|---|---|
+| Zevrigo Wallet Regtest 0.1.0 (Windows, Android) | dirilis 14 Desember 2026 | [wallet-v0.1.0](https://github.com/badakbesi/zevrigo-wallet-regtest/releases/tag/wallet-v0.1.0) |
+| Zevrigo Explorer Regtest 0.1.0 (Windows, Android) | dirilis 14 Desember 2026 | [explorer-app-v0.1.0](https://github.com/badakbesi/zevrigo-explorer-regtest/releases/tag/explorer-app-v0.1.0) |
+| Zevrigo Node Regtest (Windows, Linux) | belum dirilis, sedang diuji | [zevrigo-node-desktop-regtest](https://github.com/badakbesi/zevrigo-node-desktop-regtest/releases) |
+| Zevrigo Node VPS Regtest (Android) | belum dirilis, sedang diuji | [zevrigo-node-vps-remote-regtest](https://github.com/badakbesi/zevrigo-node-vps-remote-regtest/releases) |
+| Paket peserta dan paket VPS | belum dirilis, sedang diuji | [zevrigo-node-regtest](https://github.com/badakbesi/zevrigo-node-regtest/releases) |
+
+Versi Linux (AppImage) Wallet dan Explorer menyusul. APK regtest ditandatangani kunci rilis regtest dengan sidik sertifikat `44dc10a5991293f34f6621f8948430b915cdf2d23241568f9fc61fb68fc94767`.
+
+## Risiko jaringan demo
+
+Jaringan demo memakai Proof of Work regtest yang sangat murah: siapa pun yang menjalankan node dan penambang bisa membuat chain lebih panjang dan menulis ulang riwayatnya. Itu disengaja agar siapa pun bisa mencoba menambang tanpa alat khusus. Jangan menerima koin demo sebagai pembayaran apa pun.

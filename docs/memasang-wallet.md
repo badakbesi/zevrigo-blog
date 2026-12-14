@@ -4,11 +4,18 @@ ringkasan: Zevrigo Wallet untuk jaringan regtest: keadaan rilis, cara memeriksa 
 kategori: regtest
 urutan: 2
 ---
-> **Keadaan 12 Desember 2026: aplikasi Zevrigo Wallet untuk regtest belum dirilis** sejak proyek dipisah per jaringan (1 Desember 2026). Rilisnya akan muncul di [GitHub Releases zevrigo-wallet-regtest](https://github.com/badakbesi/zevrigo-wallet-regtest/releases). Langkah di bawah berlaku begitu rilis itu terbit.
+> **Zevrigo Wallet Regtest 0.1.0 dirilis 14 Desember 2026** di [GitHub Releases zevrigo-wallet-regtest](https://github.com/badakbesi/zevrigo-wallet-regtest/releases/tag/wallet-v0.1.0), untuk jaringan regtest yang dimulai ulang 13 Desember 2026. Versi Linux (AppImage) menyusul.
+
+| Berkas | SHA-256 |
+|---|---|
+| `zevrigo-wallet-regtest-0.1.0-x64-setup.exe` (Windows 10/11, 64-bit) | `34ff941650d85256c19fee1a27d3b6d7c8c501e19d8992557d6948a588212fc9` |
+| `zevrigo-wallet-regtest-0.1.0-android.apk` (Android 7.0 atau lebih baru) | `470b0ef7e5ef9b2a5fa6291c2b04374b978530056e849a98b8c72e817f7e97be` |
+
+Bila Anda pernah memasang Zevrigo Wallet versi uji lama di HP, copot dulu sebelum memasang versi ini. Saldo dan alamat dari chain lama tidak berlaku lagi.
 
 ## 1. Unduh dan periksa sidik berkas
 
-Unduh hanya dari halaman rilis GitHub di atas. Setiap rilis menyertakan `SHA256SUMS.txt`. **Selalu periksa sidik berkas sebelum memasang.**
+Unduh hanya dari halaman rilis GitHub di atas. Baca juga [Aturan Keamanan Dasar](/docs/aturan-keamanan/). Setiap rilis menyertakan `SHA256SUMS.txt`. **Selalu periksa sidik berkas sebelum memasang.**
 
 ```powershell
 Get-FileHash .\<nama-berkas>-x64-setup.exe -Algorithm SHA256

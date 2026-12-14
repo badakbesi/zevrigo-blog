@@ -4,7 +4,7 @@ ringkasan: Request regtest demo ZVRG from the faucet: faucet status, steps, and 
 ---
 The demo faucet hands out regtest ZVRG with no value so you can try the wallet and node without mining yourself.
 
-> **Status on 12 December 2026: the faucet is up, but its balance is currently empty** and waiting to be refilled. While it is empty, coin requests cannot be fulfilled. The faucet page shows the balance and today's remaining allowance live.
+> **Status on 14 December 2026: the faucet is active.** It was funded with 50,000 ZVRG on 13 December 2026, after the demo network restart. The faucet page shows the balance and today's remaining allowance live.
 
 ## Steps
 

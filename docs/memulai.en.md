@@ -18,12 +18,14 @@ Regtest and testnet coins are not an investment offer of any kind and are not ca
 
 ## What you can try now (regtest)
 
-| What to try | Status on 12 December 2026 | Page |
+| What to try | Status on 14 December 2026 | Page |
 |---|---|---|
 | Watching the network with the web explorer or the Explorer app | available | [Using the Explorer](/docs/memakai-explorer/) |
-| Installing the wallet | the regtest wallet app has not been released yet | [Installing the Wallet](/docs/memasang-wallet/) |
-| Getting demo coins | the faucet is up, its balance is currently empty | [Getting Demo Coins](/docs/mendapatkan-koin-demo/) |
-| Running your own node | Zevrigo Node and the participant package have not been released yet; you can build from source | [Running Your Own Node](/docs/menjalankan-node-sendiri/) |
+| Installing the wallet | Zevrigo Wallet Regtest 0.1.0 available (Windows, Android) | [Installing the Wallet](/docs/memasang-wallet/) |
+| Getting demo coins | the faucet is active | [Getting Demo Coins](/docs/mendapatkan-koin-demo/) |
+| Running your own node | the Zevrigo Node apps and the participant package have not been released yet; you can build from source | [Running Your Own Node](/docs/menjalankan-node-sendiri/) |
+
+The regtest network was restarted on 13 December 2026; a summary is in [Regtest Network Status](/docs/status-jaringan-regtest/). Before installing a wallet, read [Basic Security Rules](/docs/aturan-keamanan/).
 
 The Testnet section is filled in when the public testnet opens.
 

@@ -4,11 +4,7 @@ ringkasan: Data yang dikirim aplikasi Zevrigo, siapa yang bisa melihatnya, dan c
 kategori: regtest
 urutan: 7
 ---
-## Aturan dasar
-
-- **24 kata pemulihan dan password tidak pernah diminta siapa pun**, termasuk tim Zevrigo. Siapa pun yang memintanya bukan dari tim Zevrigo.
-- Frasa pemulihan, password, dan kunci rahasia **tidak pernah dikirim** ke mana pun. File wallet dikunci password dan disimpan hanya di perangkat Anda.
-- Aplikasi Zevrigo (Wallet, Explorer, Node) tidak mengirim analitik, telemetri, atau laporan galat.
+Aturan yang berlaku di semua jaringan (frasa pemulihan, password, sumber unduhan) ada di [Aturan Keamanan Dasar](/docs/aturan-keamanan/). Halaman ini menjelaskan data apa saja yang dilihat layanan regtest. Aplikasi Zevrigo (Wallet, Explorer, Node) tidak mengirim analitik, telemetri, atau laporan galat.
 
 ## Data yang dilihat gerbang demo
 

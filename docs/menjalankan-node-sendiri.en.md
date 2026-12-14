@@ -4,13 +4,13 @@ ringkasan: How to run your own regtest node and miner without relying on the bui
 ---
 Running your own node keeps your wallet independent of the built-in demo RPC gateway, and lets you mine.
 
-## Release status (12 December 2026)
+## Release status (14 December 2026)
 
 | Way | Status | Releases |
 |---|---|---|
-| Zevrigo Node (Windows/Linux app) | not released yet | [zevrigo-node-desktop-regtest](https://github.com/badakbesi/zevrigo-node-desktop-regtest/releases) |
-| Zevrigo Node Android (VPS control) | not released yet | [zevrigo-node-vps-remote-regtest](https://github.com/badakbesi/zevrigo-node-vps-remote-regtest/releases) |
-| Participant package (terminal) | not released yet | [zevrigo-regtest](https://github.com/badakbesi/zevrigo-regtest/releases) |
+| Zevrigo Node Regtest (Windows/Linux app) | not released yet, in testing | [zevrigo-node-desktop-regtest](https://github.com/badakbesi/zevrigo-node-desktop-regtest/releases) |
+| Zevrigo Node VPS Regtest (Android, VPS control) | not released yet, in testing | [zevrigo-node-vps-remote-regtest](https://github.com/badakbesi/zevrigo-node-vps-remote-regtest/releases) |
+| Participant package (terminal) | not released yet, in testing | [zevrigo-node-regtest](https://github.com/badakbesi/zevrigo-node-regtest/releases) |
 | From source code | available now | [Running a Node from Source](/docs/menjalankan-node-dari-sumber/) |
 
 Until the apps and package above are released, building from source is the only way.

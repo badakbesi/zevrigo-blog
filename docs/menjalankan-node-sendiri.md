@@ -6,13 +6,13 @@ urutan: 5
 ---
 Menjalankan node sendiri membuat wallet Anda tidak bergantung pada gerbang RPC demo bawaan, dan Anda bisa ikut menambang.
 
-## Keadaan rilis (12 Desember 2026)
+## Keadaan rilis (14 Desember 2026)
 
 | Cara | Keadaan | Rilis |
 |---|---|---|
-| Zevrigo Node (aplikasi Windows/Linux) | belum dirilis | [zevrigo-node-desktop-regtest](https://github.com/badakbesi/zevrigo-node-desktop-regtest/releases) |
-| Zevrigo Node Android (kendali VPS) | belum dirilis | [zevrigo-node-vps-remote-regtest](https://github.com/badakbesi/zevrigo-node-vps-remote-regtest/releases) |
-| Paket peserta (terminal) | belum dirilis | [zevrigo-regtest](https://github.com/badakbesi/zevrigo-regtest/releases) |
+| Zevrigo Node Regtest (aplikasi Windows/Linux) | belum dirilis, sedang diuji | [zevrigo-node-desktop-regtest](https://github.com/badakbesi/zevrigo-node-desktop-regtest/releases) |
+| Zevrigo Node VPS Regtest (Android, kendali VPS) | belum dirilis, sedang diuji | [zevrigo-node-vps-remote-regtest](https://github.com/badakbesi/zevrigo-node-vps-remote-regtest/releases) |
+| Paket peserta (terminal) | belum dirilis, sedang diuji | [zevrigo-node-regtest](https://github.com/badakbesi/zevrigo-node-regtest/releases) |
 | Dari kode sumber | bisa sekarang | [Menjalankan Node dari Sumber](/docs/menjalankan-node-dari-sumber/) |
 
 Sampai aplikasi dan paket di atas dirilis, satu-satunya cara adalah membangun dari kode sumber.
