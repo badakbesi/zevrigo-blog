@@ -18,8 +18,9 @@ Aplikasi Explorer adalah jendela ke explorer yang sama, tanpa menyimpan data sen
 |---|---|---|---|
 | `zevrigo-explorer-regtest-0.1.0-x64-setup.exe` (Windows) | 1,9 MB | `de60670f75b45245a4340c1f9991c0255de6f88de730bade6953d0958713d8bb` | [Unduh .exe](https://github.com/badakbesi/zevrigo-explorer-regtest/releases/download/explorer-app-v0.1.0/zevrigo-explorer-regtest-0.1.0-x64-setup.exe) |
 | `zevrigo-explorer-regtest-0.1.0-android.apk` (Android) | 17,6 MB | `4e9f0efbbc81d4dc8ba7e40fe8ca8f9273277faff7016e8679bdebca286adc2f` | [Unduh .apk](https://github.com/badakbesi/zevrigo-explorer-regtest/releases/download/explorer-app-v0.1.0/zevrigo-explorer-regtest-0.1.0-android.apk) |
+| `zevrigo-explorer-regtest-0.1.0-x86_64.AppImage` (Linux x86_64) | 81,5 MB | `1ea56d91627b943787e7dc1f2e9201bfd0db7168cd582595a3566c32c89c36e9` | [Unduh .AppImage](https://github.com/badakbesi/zevrigo-explorer-regtest/releases/download/explorer-app-v0.1.0/zevrigo-explorer-regtest-0.1.0-x86_64.AppImage) |
 
-Versi Linux (AppImage) menyusul. Cocokkan sidik di atas dengan [SHA256SUMS.txt](https://github.com/badakbesi/zevrigo-explorer-regtest/releases/download/explorer-app-v0.1.0/SHA256SUMS.txt) rilis ini sebelum memasang. APK ditandatangani kunci rilis regtest, sidik sertifikat `44dc10a5991293f34f6621f8948430b915cdf2d23241568f9fc61fb68fc94767`. Installer Windows belum ditandatangani kode; cara memeriksa dan memasang sama dengan [Memasang Wallet](/docs/memasang-wallet/).
+Versi Linux (AppImage) ditambahkan 15 Desember 2026. Cocokkan sidik di atas dengan [SHA256SUMS.txt](https://github.com/badakbesi/zevrigo-explorer-regtest/releases/download/explorer-app-v0.1.0/SHA256SUMS.txt) rilis ini sebelum memasang. APK ditandatangani kunci rilis regtest, sidik sertifikat `44dc10a5991293f34f6621f8948430b915cdf2d23241568f9fc61fb68fc94767`. Installer Windows belum ditandatangani kode; cara memeriksa dan memasang sama dengan [Memasang Wallet](/docs/memasang-wallet/).
 
 ## Memeriksa data secara langsung
 

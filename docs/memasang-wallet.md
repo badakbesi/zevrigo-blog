@@ -4,12 +4,13 @@ ringkasan: Zevrigo Wallet untuk jaringan regtest: keadaan rilis, cara memeriksa 
 kategori: regtest
 urutan: 2
 ---
-> **Zevrigo Wallet Regtest 0.1.0 dirilis 14 Desember 2026** di [GitHub Releases zevrigo-wallet-regtest](https://github.com/badakbesi/zevrigo-wallet-regtest/releases/tag/wallet-v0.1.0), untuk jaringan regtest yang dimulai ulang 13 Desember 2026. Versi Linux (AppImage) menyusul.
+> **Zevrigo Wallet Regtest 0.1.0 dirilis 14 Desember 2026** di [GitHub Releases zevrigo-wallet-regtest](https://github.com/badakbesi/zevrigo-wallet-regtest/releases/tag/wallet-v0.1.0), untuk jaringan regtest yang dimulai ulang 13 Desember 2026. Versi Linux (AppImage) ditambahkan 15 Desember 2026.
 
 | Berkas | SHA-256 | Unduh |
 |---|---|---|
 | `zevrigo-wallet-regtest-0.1.0-x64-setup.exe` (Windows 10/11, 64-bit) | `34ff941650d85256c19fee1a27d3b6d7c8c501e19d8992557d6948a588212fc9` | [Unduh .exe](https://github.com/badakbesi/zevrigo-wallet-regtest/releases/download/wallet-v0.1.0/zevrigo-wallet-regtest-0.1.0-x64-setup.exe) |
 | `zevrigo-wallet-regtest-0.1.0-android.apk` (Android 7.0 atau lebih baru) | `470b0ef7e5ef9b2a5fa6291c2b04374b978530056e849a98b8c72e817f7e97be` | [Unduh .apk](https://github.com/badakbesi/zevrigo-wallet-regtest/releases/download/wallet-v0.1.0/zevrigo-wallet-regtest-0.1.0-android.apk) |
+| `zevrigo-wallet-regtest-0.1.0-x86_64.AppImage` (Linux x86_64, glibc 2.35 atau lebih baru) | `a7cb94108b44d5012f9df8e896e305aa09f3378c22711f0d947beb633f75ac01` | [Unduh .AppImage](https://github.com/badakbesi/zevrigo-wallet-regtest/releases/download/wallet-v0.1.0/zevrigo-wallet-regtest-0.1.0-x86_64.AppImage) |
 
 Daftar sidik resmi rilis ini: [SHA256SUMS.txt](https://github.com/badakbesi/zevrigo-wallet-regtest/releases/download/wallet-v0.1.0/SHA256SUMS.txt).
 

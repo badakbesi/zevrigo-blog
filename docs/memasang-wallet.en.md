@@ -2,12 +2,13 @@
 judul: Installing the Wallet
 ringkasan: Zevrigo Wallet for the regtest network: release status, how to check the file fingerprint, and creating a new wallet.
 ---
-> **Zevrigo Wallet Regtest 0.1.0 was released on 14 December 2026** on [GitHub Releases zevrigo-wallet-regtest](https://github.com/badakbesi/zevrigo-wallet-regtest/releases/tag/wallet-v0.1.0), for the regtest network restarted on 13 December 2026. A Linux version (AppImage) will follow.
+> **Zevrigo Wallet Regtest 0.1.0 was released on 14 December 2026** on [GitHub Releases zevrigo-wallet-regtest](https://github.com/badakbesi/zevrigo-wallet-regtest/releases/tag/wallet-v0.1.0), for the regtest network restarted on 13 December 2026. The Linux version (AppImage) was added on 15 December 2026.
 
 | File | SHA-256 | Download |
 |---|---|---|
 | `zevrigo-wallet-regtest-0.1.0-x64-setup.exe` (Windows 10/11, 64-bit) | `34ff941650d85256c19fee1a27d3b6d7c8c501e19d8992557d6948a588212fc9` | [Download .exe](https://github.com/badakbesi/zevrigo-wallet-regtest/releases/download/wallet-v0.1.0/zevrigo-wallet-regtest-0.1.0-x64-setup.exe) |
 | `zevrigo-wallet-regtest-0.1.0-android.apk` (Android 7.0 or newer) | `470b0ef7e5ef9b2a5fa6291c2b04374b978530056e849a98b8c72e817f7e97be` | [Download .apk](https://github.com/badakbesi/zevrigo-wallet-regtest/releases/download/wallet-v0.1.0/zevrigo-wallet-regtest-0.1.0-android.apk) |
+| `zevrigo-wallet-regtest-0.1.0-x86_64.AppImage` (Linux x86_64, glibc 2.35 or newer) | `a7cb94108b44d5012f9df8e896e305aa09f3378c22711f0d947beb633f75ac01` | [Download .AppImage](https://github.com/badakbesi/zevrigo-wallet-regtest/releases/download/wallet-v0.1.0/zevrigo-wallet-regtest-0.1.0-x86_64.AppImage) |
 
 Official fingerprint list for this release: [SHA256SUMS.txt](https://github.com/badakbesi/zevrigo-wallet-regtest/releases/download/wallet-v0.1.0/SHA256SUMS.txt).
 
