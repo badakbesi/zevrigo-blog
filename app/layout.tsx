@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import './globals.css';
+import { BackToTop } from '@/components/back-to-top';
 import { SiteProviders } from '@/components/providers';
 import { SiteFooter, SiteHeader } from '@/components/site';
 import { LANG_STORAGE_KEY, THEME_STORAGE_KEY } from '@/lib/i18n';
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <SiteHeader />
           <main className="mx-auto max-w-6xl px-5 md:px-8">{children}</main>
           <SiteFooter />
+          <BackToTop />
         </SiteProviders>
       </body>
     </html>

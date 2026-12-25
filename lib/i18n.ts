@@ -101,6 +101,9 @@ const id = {
     body: 'Alamat ini tidak ada di blog Zevrigo.',
     back: 'Kembali ke semua artikel',
   },
+  ui: {
+    backToTop: 'Kembali ke atas',
+  },
 };
 
 export type Dict = typeof id;
@@ -190,6 +193,9 @@ const en: Dict = {
     title: 'Page not found',
     body: 'This address does not exist on the Zevrigo blog.',
     back: 'Back to all articles',
+  },
+  ui: {
+    backToTop: 'Back to top',
   },
 };
 

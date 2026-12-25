@@ -5,6 +5,7 @@ tanggal: 2026-12-14
 kategori: Pengumuman
 jaringan: regtest
 penulis: Badak Besi
+sampul: /sampul/regtest-pengumuman.jpg
 ---
 Pada 13 Desember 2026 jaringan demo regtest Zevrigo dimulai ulang dari blok 0. Chain lama, saldo, dan wallet operator dihapus. Penyebabnya: program jaringan sebelumnya dibangun dari salinan kode yang tidak tercatat di repo inti, sehingga tidak bisa dibangun ulang dari sumber resmi. Sekarang node, layanan, dan aplikasi regtest dibangun dari repo inti [badakbesi/zevrigo](https://github.com/badakbesi/zevrigo) yang sama.
 
