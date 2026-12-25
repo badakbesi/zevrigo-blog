@@ -9,18 +9,20 @@ Running your own node keeps your wallet independent of the built-in demo RPC gat
 | Way | Status | Releases |
 |---|---|---|
 | Zevrigo Node Mobile Regtest (Android, node + miner on the phone) | released 25 December 2026 | [node-mobile-regtest-v0.1.0](https://github.com/badakbesi/zevrigo-node-mobile-regtest/releases/tag/node-mobile-regtest-v0.1.0); [guide](/docs/menjalankan-node-mobile/) |
-| Zevrigo Node Regtest (Windows/Linux app) | not released yet, in testing | [zevrigo-node-desktop-regtest](https://github.com/badakbesi/zevrigo-node-desktop-regtest/releases) |
+| Zevrigo Node Regtest 0.1.0 (Windows/Linux app, node + miner on your computer) | released 25 December 2026 | [node-desktop-regtest-v0.1.0](https://github.com/badakbesi/zevrigo-node-desktop-regtest/releases/tag/node-desktop-regtest-v0.1.0); [guide](/docs/menjalankan-node-desktop/) |
 | Zevrigo Node VPS Regtest (Android, VPS control) | not released yet, in testing | [zevrigo-node-vps-remote-regtest](https://github.com/badakbesi/zevrigo-node-vps-remote-regtest/releases) |
 | Participant package (terminal) | not released yet, in testing | [zevrigo-node-regtest](https://github.com/badakbesi/zevrigo-node-regtest/releases) |
 | From source code | available now | [Running a Node from Source](/docs/menjalankan-node-dari-sumber/) |
 
-On Android, **Zevrigo Node Mobile Regtest** is ready to use now (see [Running the Mobile Node](/docs/menjalankan-node-mobile/)). For Windows/Linux, VPS control, or the terminal, check each release status above or build from source.
+On Android, **Zevrigo Node Mobile Regtest** and on Windows/Linux **Zevrigo Node Regtest 0.1.0** are ready to use now (see [Running the Mobile Node](/docs/menjalankan-node-mobile/) and [Running the Desktop Node](/docs/menjalankan-node-desktop/)). For VPS control or the terminal, check each release status above or build from source.
 
 ## Zevrigo Node (app with a UI)
 
 An app with buttons: **Start node**, watch the **Synced** status, paste your wallet address, then **Start mining** one block every 1, 2, or 5 minutes.
 
 **Zevrigo Node Mobile Regtest** runs the node and miner **directly on your phone's CPU**, connects on its own to the official seed, and keeps RPC inside the phone. Mining uses your phone's CPU and battery; closing the app or stopping the node stops the miner as well.
+
+**Zevrigo Node Regtest 0.1.0** does the same on **Windows and Linux** with a desktop UI: the node and miner run on your own computer, RPC is bound to `127.0.0.1:28801`, and no private keys are stored. See [Running the Desktop Node](/docs/menjalankan-node-desktop/) for downloads, SHA-256 checksums, and installation steps (including the SmartScreen warning because the installer is not code-signed).
 
 **Zevrigo Node VPS Regtest** (not released yet) works differently: the app installs and controls a node on **your own VPS** over SSH (not on the phone), so the node keeps running even when the phone is off. VPS requirements: Linux x86_64, Ubuntu 22.04 or newer (or Debian 12 and up), root/sudo access, at least 1 vCPU and 1 GB RAM.
 
@@ -33,6 +35,6 @@ One archive holds the node, the miner, and the wallet CLI, with a starter script
 | Need | Choose |
 |---|---|
 | Buttons and a UI, node + miner directly on an Android phone | Zevrigo Node Mobile Regtest |
-| Buttons and a UI on Windows/Linux | Zevrigo Node Regtest (not released yet) |
+| Buttons and a UI on Windows/Linux | Zevrigo Node Regtest 0.1.0 |
 | WSL, a headless server, or you like the terminal | Participant package, or from source |
 | A node running 24 hours without your computer or phone on | Zevrigo Node VPS Regtest (not released yet, VPS control) |

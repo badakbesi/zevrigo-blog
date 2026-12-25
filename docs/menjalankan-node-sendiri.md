@@ -2,7 +2,7 @@
 judul: Menjalankan Node Sendiri
 ringkasan: Cara menjalankan node dan penambang regtest sendiri tanpa bergantung pada gerbang demo bawaan, dan keadaan rilisnya.
 kategori: regtest
-urutan: 5
+urutan: 6
 ---
 Menjalankan node sendiri membuat wallet Anda tidak bergantung pada gerbang RPC demo bawaan, dan Anda bisa ikut menambang.
 
@@ -11,18 +11,20 @@ Menjalankan node sendiri membuat wallet Anda tidak bergantung pada gerbang RPC d
 | Cara | Keadaan | Rilis |
 |---|---|---|
 | Zevrigo Node Mobile Regtest (Android, node + penambang di HP) | dirilis 25 Desember 2026 | [node-mobile-regtest-v0.1.0](https://github.com/badakbesi/zevrigo-node-mobile-regtest/releases/tag/node-mobile-regtest-v0.1.0); [panduan](/docs/menjalankan-node-mobile/) |
-| Zevrigo Node Regtest (aplikasi Windows/Linux) | belum dirilis, sedang diuji | [zevrigo-node-desktop-regtest](https://github.com/badakbesi/zevrigo-node-desktop-regtest/releases) |
+| Zevrigo Node Regtest 0.1.0 (aplikasi Windows/Linux, node + penambang di komputer) | dirilis 25 Desember 2026 | [node-desktop-regtest-v0.1.0](https://github.com/badakbesi/zevrigo-node-desktop-regtest/releases/tag/node-desktop-regtest-v0.1.0); [panduan](/docs/menjalankan-node-desktop/) |
 | Zevrigo Node VPS Regtest (Android, kendali VPS) | belum dirilis, sedang diuji | [zevrigo-node-vps-remote-regtest](https://github.com/badakbesi/zevrigo-node-vps-remote-regtest/releases) |
 | Paket peserta (terminal) | belum dirilis, sedang diuji | [zevrigo-node-regtest](https://github.com/badakbesi/zevrigo-node-regtest/releases) |
 | Dari kode sumber | bisa sekarang | [Menjalankan Node dari Sumber](/docs/menjalankan-node-dari-sumber/) |
 
-Untuk Android, **Zevrigo Node Mobile Regtest** sudah bisa dipakai sekarang (lihat [Menjalankan Node Mobile](/docs/menjalankan-node-mobile/)). Untuk Windows/Linux, kendali VPS, atau terminal, lihat keadaan tiap rilis di atas atau bangun dari kode sumber.
+Untuk Android, **Zevrigo Node Mobile Regtest** dan untuk Windows/Linux **Zevrigo Node Regtest 0.1.0** sudah bisa dipakai sekarang (lihat [Menjalankan Node Mobile](/docs/menjalankan-node-mobile/) dan [Menjalankan Node Desktop](/docs/menjalankan-node-desktop/)). Untuk kendali VPS atau terminal, lihat keadaan tiap rilis di atas atau bangun dari kode sumber.
 
 ## Zevrigo Node (aplikasi dengan tampilan)
 
 Aplikasi dengan tombol: **Nyalakan node**, lihat status **Sinkron**, tempel alamat wallet Anda, lalu **Mulai menambang** satu blok setiap 1, 2, atau 5 menit.
 
 **Zevrigo Node Mobile Regtest** menjalankan node dan penambang **langsung di CPU HP**, tersambung sendiri ke seed resmi, dengan RPC hanya di dalam HP. Menambang memakai CPU dan baterai HP; bila aplikasi ditutup atau node dimatikan, penambang ikut berhenti.
+
+**Zevrigo Node Regtest 0.1.0** melakukan hal yang sama di **Windows dan Linux** dengan tampilan desktop: node dan penambang berjalan di komputer sendiri, RPC di `127.0.0.1:28801`, dan tidak menyimpan kunci rahasia. Lihat [Menjalankan Node Desktop](/docs/menjalankan-node-desktop/) untuk unduhan, sidik SHA-256, dan petunjuk pemasangan (termasuk peringatan SmartScreen karena installer belum ditandatangani).
 
 Sementara itu, **Zevrigo Node VPS Regtest** (belum dirilis) bekerja berbeda: aplikasi memasang dan mengendalikan node di **VPS milik Anda sendiri** lewat SSH (bukan di HP), sehingga node tetap berjalan walau HP mati. Syarat VPS: Linux x86_64, Ubuntu 22.04 atau lebih baru (atau Debian 12 ke atas), akses root/sudo, minimal 1 vCPU dan 1 GB RAM.
 
@@ -35,6 +37,6 @@ Satu arsip berisi node, penambang, dan CLI wallet, dengan skrip awal yang menyal
 | Kebutuhan | Pilih |
 |---|---|
 | Ingin tombol dan tampilan, node + penambang langsung di HP Android | Zevrigo Node Mobile Regtest |
-| Ingin tombol dan tampilan di Windows/Linux | Zevrigo Node Regtest (belum dirilis) |
+| Ingin tombol dan tampilan di Windows/Linux | Zevrigo Node Regtest 0.1.0 |
 | WSL, server tanpa tampilan, atau suka terminal | Paket peserta, atau dari kode sumber |
 | Node berjalan 24 jam tanpa komputer atau HP menyala | Zevrigo Node VPS Regtest (belum dirilis, kendali VPS) |

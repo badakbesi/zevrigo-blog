@@ -2,7 +2,7 @@
 judul: Keamanan dan Privasi
 ringkasan: Data yang dikirim aplikasi Zevrigo, siapa yang bisa melihatnya, dan cara mematikan gerbang demo bawaan.
 kategori: regtest
-urutan: 7
+urutan: 8
 ---
 Aturan yang berlaku di semua jaringan (frasa pemulihan, password, sumber unduhan) ada di [Aturan Keamanan Dasar](/docs/aturan-keamanan/). Halaman ini menjelaskan data apa saja yang dilihat layanan regtest. Aplikasi Zevrigo (Wallet, Explorer, Node) tidak mengirim analitik, telemetri, atau laporan galat.
 
