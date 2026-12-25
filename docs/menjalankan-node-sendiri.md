@@ -6,22 +6,25 @@ urutan: 5
 ---
 Menjalankan node sendiri membuat wallet Anda tidak bergantung pada gerbang RPC demo bawaan, dan Anda bisa ikut menambang.
 
-## Keadaan rilis (14 Desember 2026)
+## Keadaan rilis (25 Desember 2026)
 
 | Cara | Keadaan | Rilis |
 |---|---|---|
+| Zevrigo Node Mobile Regtest (Android, node + penambang di HP) | dirilis 25 Desember 2026 | [node-mobile-regtest-v0.1.0](https://github.com/badakbesi/zevrigo-node-mobile-regtest/releases/tag/node-mobile-regtest-v0.1.0); [panduan](/docs/menjalankan-node-mobile/) |
 | Zevrigo Node Regtest (aplikasi Windows/Linux) | belum dirilis, sedang diuji | [zevrigo-node-desktop-regtest](https://github.com/badakbesi/zevrigo-node-desktop-regtest/releases) |
 | Zevrigo Node VPS Regtest (Android, kendali VPS) | belum dirilis, sedang diuji | [zevrigo-node-vps-remote-regtest](https://github.com/badakbesi/zevrigo-node-vps-remote-regtest/releases) |
 | Paket peserta (terminal) | belum dirilis, sedang diuji | [zevrigo-node-regtest](https://github.com/badakbesi/zevrigo-node-regtest/releases) |
 | Dari kode sumber | bisa sekarang | [Menjalankan Node dari Sumber](/docs/menjalankan-node-dari-sumber/) |
 
-Sampai aplikasi dan paket di atas dirilis, satu-satunya cara adalah membangun dari kode sumber.
+Untuk Android, **Zevrigo Node Mobile Regtest** sudah bisa dipakai sekarang (lihat [Menjalankan Node Mobile](/docs/menjalankan-node-mobile/)). Untuk Windows/Linux, kendali VPS, atau terminal, lihat keadaan tiap rilis di atas atau bangun dari kode sumber.
 
 ## Zevrigo Node (aplikasi dengan tampilan)
 
 Aplikasi dengan tombol: **Nyalakan node**, lihat status **Sinkron**, tempel alamat wallet Anda, lalu **Mulai menambang** satu blok setiap 1, 2, atau 5 menit.
 
-Versi Android bekerja berbeda: aplikasi memasang dan mengendalikan node di **VPS milik Anda sendiri** lewat SSH (bukan di HP), sehingga node tetap berjalan walau HP mati. Syarat VPS: Linux x86_64, Ubuntu 22.04 atau lebih baru (atau Debian 12 ke atas), akses root/sudo, minimal 1 vCPU dan 1 GB RAM.
+**Zevrigo Node Mobile Regtest** menjalankan node dan penambang **langsung di CPU HP**, tersambung sendiri ke seed resmi, dengan RPC hanya di dalam HP. Menambang memakai CPU dan baterai HP; bila aplikasi ditutup atau node dimatikan, penambang ikut berhenti.
+
+Sementara itu, **Zevrigo Node VPS Regtest** (belum dirilis) bekerja berbeda: aplikasi memasang dan mengendalikan node di **VPS milik Anda sendiri** lewat SSH (bukan di HP), sehingga node tetap berjalan walau HP mati. Syarat VPS: Linux x86_64, Ubuntu 22.04 atau lebih baru (atau Debian 12 ke atas), akses root/sudo, minimal 1 vCPU dan 1 GB RAM.
 
 ## Paket peserta (terminal, tanpa tampilan)
 
@@ -31,6 +34,7 @@ Satu arsip berisi node, penambang, dan CLI wallet, dengan skrip awal yang menyal
 
 | Kebutuhan | Pilih |
 |---|---|
-| Ingin tombol dan tampilan | Zevrigo Node (aplikasi) |
+| Ingin tombol dan tampilan, node + penambang langsung di HP Android | Zevrigo Node Mobile Regtest |
+| Ingin tombol dan tampilan di Windows/Linux | Zevrigo Node Regtest (belum dirilis) |
 | WSL, server tanpa tampilan, atau suka terminal | Paket peserta, atau dari kode sumber |
-| Node berjalan 24 jam tanpa komputer menyala | Zevrigo Node Android (kendali VPS) |
+| Node berjalan 24 jam tanpa komputer atau HP menyala | Zevrigo Node VPS Regtest (belum dirilis, kendali VPS) |
