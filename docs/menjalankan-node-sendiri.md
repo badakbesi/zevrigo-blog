@@ -6,17 +6,17 @@ urutan: 6
 ---
 Menjalankan node sendiri membuat wallet Anda tidak bergantung pada gerbang RPC demo bawaan, dan Anda bisa ikut menambang.
 
-## Keadaan rilis (25 Desember 2026)
+## Keadaan rilis (26 Desember 2026)
 
 | Cara | Keadaan | Rilis |
 |---|---|---|
 | Zevrigo Node Mobile Regtest (Android, node + penambang di HP) | dirilis 25 Desember 2026 | [node-mobile-regtest-v0.1.0](https://github.com/badakbesi/zevrigo-node-mobile-regtest/releases/tag/node-mobile-regtest-v0.1.0); [panduan](/docs/menjalankan-node-mobile/) |
 | Zevrigo Node Regtest 0.1.0 (aplikasi Windows/Linux, node + penambang di komputer) | dirilis 25 Desember 2026 | [node-desktop-regtest-v0.1.0](https://github.com/badakbesi/zevrigo-node-desktop-regtest/releases/tag/node-desktop-regtest-v0.1.0); [panduan](/docs/menjalankan-node-desktop/) |
-| Zevrigo Node VPS Regtest (Android, kendali VPS) | belum dirilis, sedang diuji | [zevrigo-node-vps-remote-regtest](https://github.com/badakbesi/zevrigo-node-vps-remote-regtest/releases) |
+| Zevrigo Node VPS Regtest 0.1.0 (Android, kendali VPS) | dirilis 26 Desember 2026 | [zevrigo-node-vps-remote-android](https://github.com/badakbesi/zevrigo-node-vps-remote-regtest/releases/tag/zevrigo-node-vps-remote-android); [panduan](/docs/menjalankan-node-vps-remote/) |
 | Paket peserta (terminal) | belum dirilis, sedang diuji | [zevrigo-node-regtest](https://github.com/badakbesi/zevrigo-node-regtest/releases) |
 | Dari kode sumber | bisa sekarang | [Menjalankan Node dari Sumber](/docs/menjalankan-node-dari-sumber/) |
 
-Untuk Android, **Zevrigo Node Mobile Regtest** dan untuk Windows/Linux **Zevrigo Node Regtest 0.1.0** sudah bisa dipakai sekarang (lihat [Menjalankan Node Mobile](/docs/menjalankan-node-mobile/) dan [Menjalankan Node Desktop](/docs/menjalankan-node-desktop/)). Untuk kendali VPS atau terminal, lihat keadaan tiap rilis di atas atau bangun dari kode sumber.
+Untuk Android, **Zevrigo Node Mobile Regtest** dan **Zevrigo Node VPS Regtest 0.1.0** (kendali VPS), serta untuk Windows/Linux **Zevrigo Node Regtest 0.1.0**, sudah bisa dipakai sekarang (lihat [Menjalankan Node Mobile](/docs/menjalankan-node-mobile/), [Menjalankan Node Desktop](/docs/menjalankan-node-desktop/), dan [Menjalankan Node VPS Regtest](/docs/menjalankan-node-vps-remote/)). Untuk paket terminal, lihat keadaan rilis di atas atau bangun dari kode sumber.
 
 ## Zevrigo Node (aplikasi dengan tampilan)
 
@@ -26,7 +26,7 @@ Aplikasi dengan tombol: **Nyalakan node**, lihat status **Sinkron**, tempel alam
 
 **Zevrigo Node Regtest 0.1.0** melakukan hal yang sama di **Windows dan Linux** dengan tampilan desktop: node dan penambang berjalan di komputer sendiri, RPC di `127.0.0.1:28801`, dan tidak menyimpan kunci rahasia. Lihat [Menjalankan Node Desktop](/docs/menjalankan-node-desktop/) untuk unduhan, sidik SHA-256, dan petunjuk pemasangan (termasuk peringatan SmartScreen karena installer belum ditandatangani).
 
-Sementara itu, **Zevrigo Node VPS Regtest** (belum dirilis) bekerja berbeda: aplikasi memasang dan mengendalikan node di **VPS milik Anda sendiri** lewat SSH (bukan di HP), sehingga node tetap berjalan walau HP mati. Syarat VPS: Linux x86_64, Ubuntu 22.04 atau lebih baru (atau Debian 12 ke atas), akses root/sudo, minimal 1 vCPU dan 1 GB RAM.
+**Zevrigo Node VPS Regtest 0.1.0** bekerja berbeda: aplikasi memasang dan mengendalikan node di **VPS milik Anda sendiri** lewat SSH (bukan di HP), sehingga node tetap berjalan walau HP mati. Syarat VPS: Linux x86_64, Ubuntu 22.04 atau lebih baru (atau Debian 12 ke atas), akses root/sudo, minimal 1 vCPU dan 1 GB RAM. Lihat [Menjalankan Node VPS Regtest](/docs/menjalankan-node-vps-remote/).
 
 ## Paket peserta (terminal, tanpa tampilan)
 
@@ -38,5 +38,5 @@ Satu arsip berisi node, penambang, dan CLI wallet, dengan skrip awal yang menyal
 |---|---|
 | Ingin tombol dan tampilan, node + penambang langsung di HP Android | Zevrigo Node Mobile Regtest |
 | Ingin tombol dan tampilan di Windows/Linux | Zevrigo Node Regtest 0.1.0 |
+| Node berjalan 24 jam di VPS (HP hanya untuk kendali) | Zevrigo Node VPS Regtest 0.1.0 |
 | WSL, server tanpa tampilan, atau suka terminal | Paket peserta, atau dari kode sumber |
-| Node berjalan 24 jam tanpa komputer atau HP menyala | Zevrigo Node VPS Regtest (belum dirilis, kendali VPS) |
