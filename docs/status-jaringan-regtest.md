@@ -43,9 +43,9 @@ Alamat lama berawalan `demo-` sudah dimatikan.
 | Zevrigo Node Regtest 0.1.0 (Windows, Linux, node + penambang di komputer) | dirilis 25 Desember 2026 | [node-desktop-regtest-v0.1.0](https://github.com/badakbesi/zevrigo-node-desktop-regtest/releases/tag/node-desktop-regtest-v0.1.0); unduh [Windows](https://github.com/badakbesi/zevrigo-node-desktop-regtest/releases/download/node-desktop-regtest-v0.1.0/zevrigo-node-desktop-regtest-0.1.0-x64-setup.exe), [Linux](https://github.com/badakbesi/zevrigo-node-desktop-regtest/releases/download/node-desktop-regtest-v0.1.0/zevrigo-node-desktop-regtest-0.1.0-x86_64.AppImage); [panduan](/docs/menjalankan-node-desktop/) |
 | Zevrigo Node VPS Regtest 0.1.0 (Android, kendali VPS) | dirilis 26 Desember 2026 | [zevrigo-node-vps-remote-android](https://github.com/badakbesi/zevrigo-node-vps-remote-regtest/releases/tag/zevrigo-node-vps-remote-android); unduh [Android APK](https://github.com/badakbesi/zevrigo-node-vps-remote-regtest/releases/download/zevrigo-node-vps-remote-android/zevrigo-node-vps-remote-regtest-0.1.0-android.apk); [panduan](/docs/menjalankan-node-vps-remote/) |
 | Paket VPS regtest (Linux x86_64, dipasang oleh aplikasi VPS) | dirilis 26 Desember 2026 | [zevrigo-regtest-vps](https://github.com/badakbesi/zevrigo-node-regtest/releases/tag/zevrigo-regtest-vps) |
-| Paket peserta (terminal) | belum dirilis, sedang diuji | [zevrigo-node-regtest](https://github.com/badakbesi/zevrigo-node-regtest/releases) |
+| Paket peserta regtest (terminal, Windows/Linux) | dirilis 26 Desember 2026 | [zevrigo-regtest-peserta](https://github.com/badakbesi/zevrigo-node-regtest/releases/tag/zevrigo-regtest-peserta) |
 
-APK regtest ditandatangani kunci rilis regtest dengan sidik sertifikat `44dc10a5991293f34f6621f8948430b915cdf2d23241568f9fc61fb68fc94767`.
+APK regtest ditandatangani kunci rilis regtest dengan sidik sertifikat `44dc10a5991293f34f6621f8948430b915cdf2d23241568f9fc61fb68fc94767`. Daftar lengkap berkas dan SHA-256: [Unduhan Regtest](/docs/unduhan-regtest/).
 
 ## Risiko jaringan demo
 

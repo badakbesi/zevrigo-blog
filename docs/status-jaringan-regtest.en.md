@@ -41,9 +41,9 @@ The old addresses starting with `demo-` have been shut down.
 | Zevrigo Node Regtest 0.1.0 (Windows, Linux, node + miner on your computer) | released 25 December 2026 | [node-desktop-regtest-v0.1.0](https://github.com/badakbesi/zevrigo-node-desktop-regtest/releases/tag/node-desktop-regtest-v0.1.0); download [Windows](https://github.com/badakbesi/zevrigo-node-desktop-regtest/releases/download/node-desktop-regtest-v0.1.0/zevrigo-node-desktop-regtest-0.1.0-x64-setup.exe), [Linux](https://github.com/badakbesi/zevrigo-node-desktop-regtest/releases/download/node-desktop-regtest-v0.1.0/zevrigo-node-desktop-regtest-0.1.0-x86_64.AppImage); [guide](/docs/menjalankan-node-desktop/) |
 | Zevrigo Node VPS Regtest 0.1.0 (Android, VPS control) | released 26 December 2026 | [zevrigo-node-vps-remote-android](https://github.com/badakbesi/zevrigo-node-vps-remote-regtest/releases/tag/zevrigo-node-vps-remote-android); download [Android APK](https://github.com/badakbesi/zevrigo-node-vps-remote-regtest/releases/download/zevrigo-node-vps-remote-android/zevrigo-node-vps-remote-regtest-0.1.0-android.apk); [guide](/docs/menjalankan-node-vps-remote/) |
 | Regtest VPS package (Linux x86_64, installed by the VPS app) | released 26 December 2026 | [zevrigo-regtest-vps](https://github.com/badakbesi/zevrigo-node-regtest/releases/tag/zevrigo-regtest-vps) |
-| Participant package (terminal) | not released yet, in testing | [zevrigo-node-regtest](https://github.com/badakbesi/zevrigo-node-regtest/releases) |
+| Regtest participant package (terminal, Windows/Linux) | released 26 December 2026 | [zevrigo-regtest-peserta](https://github.com/badakbesi/zevrigo-node-regtest/releases/tag/zevrigo-regtest-peserta) |
 
-Regtest APKs are signed with the regtest release key, certificate fingerprint `44dc10a5991293f34f6621f8948430b915cdf2d23241568f9fc61fb68fc94767`.
+Regtest APKs are signed with the regtest release key, certificate fingerprint `44dc10a5991293f34f6621f8948430b915cdf2d23241568f9fc61fb68fc94767`. Full file list and SHA-256: [Regtest Downloads](/docs/unduhan-regtest/).
 
 ## Demo network risk
 

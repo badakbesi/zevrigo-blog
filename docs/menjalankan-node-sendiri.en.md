@@ -11,10 +11,10 @@ Running your own node keeps your wallet independent of the built-in demo RPC gat
 | Zevrigo Node Mobile Regtest (Android, node + miner on the phone) | released 25 December 2026 | [node-mobile-regtest-v0.1.0](https://github.com/badakbesi/zevrigo-node-mobile-regtest/releases/tag/node-mobile-regtest-v0.1.0); [guide](/docs/menjalankan-node-mobile/) |
 | Zevrigo Node Regtest 0.1.0 (Windows/Linux app, node + miner on your computer) | released 25 December 2026 | [node-desktop-regtest-v0.1.0](https://github.com/badakbesi/zevrigo-node-desktop-regtest/releases/tag/node-desktop-regtest-v0.1.0); [guide](/docs/menjalankan-node-desktop/) |
 | Zevrigo Node VPS Regtest 0.1.0 (Android, VPS control) | released 26 December 2026 | [zevrigo-node-vps-remote-android](https://github.com/badakbesi/zevrigo-node-vps-remote-regtest/releases/tag/zevrigo-node-vps-remote-android); [guide](/docs/menjalankan-node-vps-remote/) |
-| Participant package (terminal) | not released yet, in testing | [zevrigo-node-regtest](https://github.com/badakbesi/zevrigo-node-regtest/releases) |
+| Regtest participant package (terminal, Windows/Linux) | released 26 December 2026 | [zevrigo-regtest-peserta](https://github.com/badakbesi/zevrigo-node-regtest/releases/tag/zevrigo-regtest-peserta); [downloads](/docs/unduhan-regtest/) |
 | From source code | available now | [Running a Node from Source](/docs/menjalankan-node-dari-sumber/) |
 
-On Android, **Zevrigo Node Mobile Regtest** and **Zevrigo Node VPS Regtest 0.1.0** (VPS control), and on Windows/Linux **Zevrigo Node Regtest 0.1.0**, are ready to use now (see [Running the Mobile Node](/docs/menjalankan-node-mobile/), [Running the Desktop Node](/docs/menjalankan-node-desktop/), and [Running the VPS Node](/docs/menjalankan-node-vps-remote/)). For the terminal package, check the release status above or build from source.
+On Android, **Zevrigo Node Mobile Regtest** and **Zevrigo Node VPS Regtest 0.1.0** (VPS control), and on Windows/Linux **Zevrigo Node Regtest 0.1.0**, are ready to use now (see [Running the Mobile Node](/docs/menjalankan-node-mobile/), [Running the Desktop Node](/docs/menjalankan-node-desktop/), and [Running the VPS Node](/docs/menjalankan-node-vps-remote/)). For the terminal package, see [Regtest Downloads](/docs/unduhan-regtest/) or build from source.
 
 ## Zevrigo Node (app with a UI)
 
